@@ -1,0 +1,1928 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nanoparticles</title><style>
+*{box-sizing:border-box;margin:0}body{background:#0b1026;color:#fff;font:18px/1.5 system-ui,sans-serif;overflow:hidden}
+section{position:fixed;inset:0;padding:5vh 6vw 90px;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:14px;opacity:0;visibility:hidden;transform:translateX(60px);transition:.6s}
+section.on{opacity:1;visibility:visible;transform:none}
+h1{font-size:clamp(34px,8vw,100px);background:linear-gradient(90deg,#fff,#22d3ee,#a78bfa,#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(28px,4vw,48px)}h4,b,small,.hero h3{color:#22d3ee}b{font-size:32px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+article{background:#17204a;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+article:hover{outline:2px solid #22d3ee}aside{background:#a78bfa;color:#0b1026;padding:14px 20px;border-radius:12px;font-weight:600}
+.on>h1,.on>h2,.on>h3,.on>h4,.on>p,.on article,.on aside{animation:up .7s var(--d,.1s) both}
+.hero>h3{--d:.4s}.hero>p{--d:.7s}.on aside{--d:1.3s}
+@keyframes up{from{opacity:0;transform:translateY(50px)}}
+.on>h1{animation:up .8s both,shine 6s linear infinite}@keyframes shine{to{background-position:300%}}
+.hero>*{position:relative;z-index:1;max-width:60%}
+.hero>i{position:absolute;z-index:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#22d3ee 35%,#4c1d95);animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(25px,-35px) scale(1.1)}}
+nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;z-index:2}
+#f{position:fixed;top:16px;right:20px;z-index:25}
+button{background:#17204a;color:#fff;border:1px solid #22d3ee;border-radius:30px;padding:8px 18px;font:inherit;cursor:pointer}
+@media(max-width:700px){.hero>*{max-width:100%}.hero>i{opacity:.35}}
+ul{padding-left:20px;color:#cbd5e1;font-size:16px}li::marker{color:#22d3ee}small{font-size:14px}article{background:#17204ad9;padding:20px}canvas{position:fixed;inset:0;z-index:-1}body{background:radial-gradient(circle at 75% 25%,#1e2a6b,#070b1c 65%)}.one{padding-left:12vw;padding-right:12vw}.one p{font-size:clamp(20px,2.2vw,30px)}.one li{font-size:clamp(16px,1.4vw,21px);margin-top:4px}section{--a:#22d3ee;--z:#a78bfa;--bg:#0e2a47}
+h4,li::marker,section b,section small,.hero h3{color:var(--a)}
+h4{align-self:flex-start;border:1px solid var(--a);border-radius:30px;padding:4px 16px}
+h2{background:linear-gradient(90deg,var(--a),var(--z));-webkit-background-clip:text;background-clip:text;color:transparent;align-self:flex-start}
+article{border:1px solid #ffffff22;border-left:7px solid var(--a);background:linear-gradient(135deg,#ffffff1c,#0b1026d9);box-shadow:0 0 45px -12px var(--a);backdrop-filter:blur(6px)}
+li{color:#f1f5f9}aside{background:linear-gradient(90deg,var(--a),var(--z))}
+section.on{background:radial-gradient(circle at 85% 15%,var(--bg),transparent 70%)}
+h1{background-image:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6,#fbbf24,#22d3ee)}
+button{border:0;background:linear-gradient(90deg,#0e7490,#6d28d9)}
+.hero>*{max-width:52%;align-self:flex-start}.hero h1{font-size:clamp(40px,8.5vw,128px);line-height:.95;font-weight:900;filter:drop-shadow(0 0 24px #22d3ee66)}
+.hero h3{font-size:clamp(20px,2.4vw,34px)}.tag{letter-spacing:3px;text-transform:uppercase;font-size:14px;color:#a5f3fc}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips span{border:1px solid #ffffff40;background:#ffffff12;border-radius:30px;padding:5px 16px}
+.hero .start{padding:13px 30px;font-weight:700;box-shadow:0 0 30px #22d3ee88}
+.hero>.orb{position:absolute;max-width:none;right:7vw;top:50%;width:min(36vw,70vh);aspect-ratio:1;translate:0 -50%;z-index:0}
+.core{position:absolute;inset:27%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#67e8f9 18%,#2563eb 48%,#4c1d95 75%,#12052e);animation:pulse 4s ease-in-out infinite}
+.ring{position:absolute;inset:4%;border:2px solid #67e8f977;border-radius:50%;transform:rotateZ(20deg) scaleY(.38)}.r2{transform:rotateZ(80deg) scaleY(.38);border-color:#c084fc77}.r3{transform:rotateZ(140deg) scaleY(.38);border-color:#f472b677}
+.ring em{position:absolute;inset:0;animation:spin 6s linear infinite}.r2 em{animation-duration:8s}.r3 em{animation-duration:10s}
+.ring em::after{content:"";position:absolute;width:6%;height:6%;top:-3%;left:47%;border-radius:50%;background:#fff;box-shadow:0 0 20px 6px #22d3ee}
+@keyframes spin{to{rotate:360deg}}@keyframes pulse{50%{scale:1.08;box-shadow:0 0 110px 30px #3b82f677}}
+@media(max-width:700px){.hero>*{max-width:100%}.hero>.orb{width:80vw;right:10vw;opacity:.3;pointer-events:none}}
+.one.fig{padding-left:6vw;padding-right:40vw}figure{position:absolute;right:3vw;top:50%;translate:0 -50%;width:34vw;text-align:center;color:#cbd5e1;font-size:15px;margin:0}figure canvas{position:static;width:100%;aspect-ratio:1;z-index:0;display:block}
+@media(max-width:800px){.one.fig{padding-right:6vw;justify-content:flex-start}figure{position:static;translate:none;width:80vw;align-self:center;flex:none}}
+figure.qd-combo{display:flex;flex-direction:column;align-items:center;gap:8px;top:52%;translate:0 -50%}
+figure.qd-combo canvas{width:min(30vw,42vh);max-width:100%}
+.qd-photo{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}
+.qd-photo img{width:clamp(140px,22vh,190px);height:clamp(140px,22vh,190px);object-fit:cover;border-radius:14px;border:2px solid color-mix(in srgb,var(--a) 78%,#fff);box-shadow:0 0 26px -6px var(--a),0 6px 20px rgba(5,8,28,.55);display:block}
+.qd-photo span{font-size:14px;color:#cbd5e1;line-height:1.25}
+@media(max-width:800px){figure.qd-combo{top:auto;translate:none;margin-top:10px}figure.qd-combo canvas{width:min(74vw,300px)}}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
+.flow.stack{flex-direction:column;align-items:stretch;gap:8px}
+.flow-row{display:flex;align-items:center;gap:8px;width:100%}
+.flow-box{flex:1 1 0;min-width:96px;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 18%,#0b1026),rgba(11,16,38,.94));border:2px solid var(--a);border-radius:14px;padding:10px 12px;text-align:center;font-weight:700;font-size:clamp(13px,1.2vw,17px);line-height:1.25;color:#f8fafc;box-shadow:0 0 18px -6px color-mix(in srgb,var(--a) 65%,transparent);opacity:0}
+.flow-arrow{flex:0 0 auto;color:var(--a);font-size:clamp(18px,1.8vw,24px);font-weight:900;line-height:1;user-select:none;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--a) 60%,transparent));opacity:0}
+@keyframes flowBoxIn{0%{opacity:0;transform:translateX(-14px) scale(.96);box-shadow:0 0 0 0 transparent}55%{opacity:1;transform:translateX(0) scale(1.025);box-shadow:0 0 28px -2px var(--a),0 0 14px -4px var(--a)}100%{opacity:1;transform:translateX(0) scale(1);box-shadow:0 0 18px -6px color-mix(in srgb,var(--a) 65%,transparent)}}
+@keyframes flowArrowIn{0%{opacity:0;transform:translateX(-8px)}100%{opacity:1;transform:translateX(0)}}
+.on .flow-box{animation:flowBoxIn .58s calc(var(--rd,0s) + var(--step,0s)) both}
+.on .flow-arrow{animation:flowArrowIn .36s calc(var(--rd,0s) + var(--step,0s)) both}
+.flow>:nth-child(1),.flow-row>:nth-child(1){--step:.45s}
+.flow>:nth-child(2),.flow-row>:nth-child(2){--step:.59s}
+.flow>:nth-child(3),.flow-row>:nth-child(3){--step:.73s}
+.flow>:nth-child(4),.flow-row>:nth-child(4){--step:.87s}
+.flow>:nth-child(5),.flow-row>:nth-child(5){--step:1.01s}
+.flow>:nth-child(6),.flow-row>:nth-child(6){--step:1.15s}
+.flow>:nth-child(7),.flow-row>:nth-child(7){--step:1.29s}
+.flow>:nth-child(8),.flow-row>:nth-child(8){--step:1.43s}
+.flow>:nth-child(9),.flow-row>:nth-child(9){--step:1.57s}
+.flow.stack .flow-row:nth-child(2){--rd:.85s}
+.flow-arrow{position:relative}
+.flow-arrow::after{content:"";position:absolute;top:50%;left:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:radial-gradient(circle,#FFFBE0 0%,#FFE066 35%,#FFB800 72%,transparent 100%);box-shadow:0 0 10px 2.5px #FFB800,0 0 4px 1px #FFE066;opacity:0;pointer-events:none}
+@keyframes arrowDotTravel{0%{left:0%;opacity:0;transform:scale(.6)}14%{opacity:1;transform:scale(1)}84%{opacity:1;transform:scale(1.08)}100%{left:100%;opacity:0;transform:scale(.7)}}
+@keyframes arrowBrightPulse{0%,100%{color:var(--a);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--a) 60%,transparent)) brightness(1)}45%{color:#FFE066;filter:drop-shadow(0 0 14px #FFB800) drop-shadow(0 0 6px #FFE066) brightness(1.28)}}
+@keyframes flowBoxPulseGlow{0%{border-color:var(--a);box-shadow:0 0 18px -6px color-mix(in srgb,var(--a) 65%,transparent);filter:brightness(1)}28%{border-color:#FFE066;box-shadow:0 0 30px 0 rgba(255,184,0,.88),0 0 14px -1px rgba(255,224,102,.78),inset 0 0 14px -4px rgba(255,184,0,.55);filter:brightness(1.12)}100%{border-color:var(--a);box-shadow:0 0 18px -6px color-mix(in srgb,var(--a) 65%,transparent);filter:brightness(1)}}
+.on .flow-arrow.flow-done{opacity:1;transform:none;animation:none}
+.on .flow-arrow.flow-done.dot-pulse{animation:arrowBrightPulse 2s ease-in-out both}
+.on .flow-arrow.flow-done.dot-pulse::after{animation:arrowDotTravel 1.32s cubic-bezier(.42,0,.58,1) both}
+.on .flow-box.flow-done{opacity:1;transform:none;animation:none}
+.on .flow-box.flow-done.box-glow{animation:flowBoxPulseGlow .9s ease-out both}
+aside.af-box{position:relative;z-index:4;overflow:visible;box-shadow:0 0 22px -2px color-mix(in srgb,var(--a) 68%,transparent),0 0 42px -10px color-mix(in srgb,var(--a) 44%,transparent),0 4px 18px rgba(5,8,28,.35);transition:box-shadow .6s ease}
+.af-ring{position:absolute;inset:-2px;border-radius:14px;padding:2px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:1;opacity:.92}
+.af-ring::before{content:"";position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;min-width:600px;transform:translate(-50%,-50%) rotate(0deg);background:conic-gradient(from 0deg,transparent 0deg,transparent 272deg,color-mix(in srgb,var(--a) 35%,transparent) 306deg,var(--a) 338deg,#fff 351deg,transparent 360deg);animation:afOrbit 6.5s linear infinite}
+@keyframes afOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+section.has-af::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(ellipse 38% 18% at var(--sx,50%) var(--sy,82%),rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 46%,rgba(5,6,20,.44) 84%,rgba(5,6,20,.56) 100%);transition:opacity .48s ease}
+section.has-af.af-dim-on::after{opacity:1;transition:opacity .38s ease}
+section.has-af.af-dim-on aside.af-box{box-shadow:0 0 36px 2px color-mix(in srgb,var(--a) 82%,transparent),0 0 68px -6px color-mix(in srgb,var(--a) 55%,transparent),0 6px 24px rgba(5,8,28,.45)}
+.has-flow{gap:10px}
+.flow-label{font-size:clamp(12px,1vw,15px);font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--a);opacity:.92;margin:2px 0 -4px;align-self:flex-start}
+.on>.flow-label{animation:up .7s .38s both}
+.flow.cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.flow.cards-grid .flow-box{min-width:0;display:flex;align-items:center;justify-content:center;padding:12px 14px}
+@media(max-width:680px){.flow.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.flow-row[data-label]::before{content:attr(data-label);flex:0 0 102px;white-space:nowrap;font-size:clamp(11px,.95vw,13px);font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--a);text-align:right;padding-right:4px;opacity:0}
+.on .flow-row[data-label]::before{animation:up .55s calc(var(--rd,0s) + .35s) both}
+@media(max-width:700px){.flow-row[data-label]{flex-wrap:wrap}.flow-row[data-label]::before{flex:0 0 100%;text-align:left;padding-right:0;margin-bottom:-2px}}
+.has-flow article{padding:14px 18px;gap:6px}
+.has-flow article p{font-size:clamp(17px,1.65vw,22px);line-height:1.35}
+.has-flow article li{font-size:clamp(14px,1.15vw,17px);margin-top:2px;line-height:1.35}
+.has-flow aside{padding:10px 16px;font-size:clamp(14px,1.2vw,17px);line-height:1.35}
+.has-flow.tight article p{font-size:clamp(16px,1.5vw,20px)}
+.has-flow.tight article li{font-size:clamp(13px,1.08vw,16px)}
+.has-flow.tight .flow-box{padding:8px 10px;font-size:clamp(12px,1.08vw,15px)}
+@media(max-width:700px){.flow-arrow{font-size:16px}.flow-box{min-width:80px;padding:8px 8px;font-size:13px}}
+.hero{overflow:hidden;padding:56px 5vw 86px;flex-direction:row;align-items:center;justify-content:flex-start}
+section.hero.on{background:radial-gradient(circle at 72% 50%,rgba(255,46,147,.32),transparent 42%),radial-gradient(circle at 60% 20%,rgba(123,47,247,.36),transparent 48%),radial-gradient(circle at 18% 82%,rgba(123,47,247,.30),transparent 54%),radial-gradient(circle at 88% 84%,rgba(0,245,212,.14),transparent 42%),linear-gradient(135deg,rgba(11,5,36,.84),rgba(11,5,36,.76) 52%,rgba(24,6,46,.84))}
+#heroCanvas,.hero-veil,.hero-flash{position:absolute !important;inset:0 !important;top:0 !important;left:0 !important;width:100% !important;height:100% !important;max-width:none !important;max-height:none !important;margin:0 !important;align-self:stretch !important;pointer-events:none}
+#heroCanvas{aspect-ratio:auto;z-index:1;background:transparent;display:block}
+.hero-veil{background:radial-gradient(circle at 72% 50%,rgba(11,5,36,.52),#0B0524 78%);z-index:1;opacity:0;transition:opacity .5s ease}
+.hero.intro-play .hero-veil{animation:veilLift 1.75s cubic-bezier(.22,1,.36,1) both}
+@keyframes veilLift{0%{opacity:.96}45%{opacity:.50}100%{opacity:0}}
+.hero-flash{background:radial-gradient(circle at 72% 50%,rgba(255,245,190,.82),rgba(255,184,0,.40) 24%,rgba(255,46,147,.32) 48%,rgba(0,245,212,.22) 66%,rgba(11,5,36,0) 82%);z-index:2;opacity:0}
+.hero-text{position:relative;z-index:3;width:45%;max-width:45%;padding-right:16px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;align-self:center}
+.hero-text>*{max-width:100%;align-self:flex-start}
+.hero .tag{letter-spacing:3px;text-transform:uppercase;font-size:clamp(12px,1.02vw,15px);color:#b6fff4;text-shadow:0 0 14px rgba(0,245,212,.28)}
+.hero h1{position:relative;overflow:visible;font-size:clamp(42px,7vw,112px);line-height:.95;font-weight:900;filter:drop-shadow(0 0 26px rgba(123,47,247,.52)) drop-shadow(0 0 10px rgba(0,245,212,.20));background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+.hero h1 .sweep-wrap{position:relative;display:inline-block;background-image:linear-gradient(100deg,#00F5D4 0%,#7B2FF7 34%,#FF2E93 66%,#00F5D4 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:heroFlow 9s linear infinite}
+.hero h1 .sweep-line{position:absolute;inset:0;background:linear-gradient(110deg,transparent 0%,transparent 38%,rgba(255,253,235,.96) 48%,rgba(0,245,212,.88) 54%,transparent 64%,transparent 100%);background-size:240% 100%;background-position:140% 0;-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;opacity:0}
+.hero h3{font-size:clamp(20px,2.1vw,32px);color:#00F5D4;text-shadow:0 0 20px rgba(0,245,212,.36),0 2px 10px rgba(11,5,36,.75)}
+.hero .chips{display:flex;flex-wrap:nowrap;gap:8px;max-width:100%;align-items:center}
+.hero .chips span{white-space:nowrap;font-size:clamp(12px,1.15vw,17px);font-weight:600;padding:6px 13px;border:1.5px solid #00F5D4;border-radius:30px;background:rgba(11,5,36,.52);color:#f8fafc;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 12px rgba(0,245,212,.38),inset 0 0 10px rgba(0,245,212,.14);text-shadow:0 1px 4px rgba(11,5,36,.7);transition:transform .2s ease,box-shadow .2s ease}
+.hero .chips span:nth-child(2){border-color:#7B2FF7;box-shadow:0 0 12px rgba(123,47,247,.46),inset 0 0 10px rgba(123,47,247,.18)}
+.hero .chips span:nth-child(3){border-color:#FF2E93;box-shadow:0 0 12px rgba(255,46,147,.44),inset 0 0 10px rgba(255,46,147,.16)}
+.hero .chips span:nth-child(4){border-color:#FF7A00;box-shadow:0 0 12px rgba(255,122,0,.44),inset 0 0 10px rgba(255,122,0,.16)}
+.hero .chips span:hover{transform:translateY(-1px)}
+.hero .start{padding:13px 32px;font-weight:700;font-size:clamp(15px,1.2vw,19px);border:0;border-radius:30px;background:linear-gradient(95deg,#FF2E93 0%,#FF5447 52%,#FF7A00 100%);color:#fff;box-shadow:0 0 28px rgba(255,46,147,.52),0 0 22px rgba(255,122,0,.36);cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.hero .start:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 0 36px rgba(255,46,147,.68),0 0 28px rgba(255,122,0,.50);filter:brightness(1.08)}
+.np-label{position:absolute !important;left:0;top:0;z-index:3;max-width:none !important;align-self:auto !important;margin:0 !important;padding:5px 12px;border-radius:999px;border:1px solid rgba(0,245,212,.52);background:linear-gradient(135deg,rgba(11,5,36,.72),rgba(55,18,92,.54));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#e6fffb;font-size:clamp(11px,.95vw,13.5px);font-weight:600;letter-spacing:.2px;line-height:1.2;white-space:nowrap;pointer-events:none;box-shadow:0 4px 18px rgba(11,5,36,.52),0 0 14px rgba(0,245,212,.22);opacity:0;will-change:transform,opacity}
+.hero.intro-play .hero-text>h1,.hero.intro-play .hero-text>.tag,.hero.intro-play .hero-text>h3,.hero.intro-play .hero-text>.chips,.hero.intro-play .hero-text>.start{animation:heroRise .75s var(--hd,0s) cubic-bezier(.22,1,.36,1) both}
+.hero.intro-play .hero-text>h1{--hd:1.25s;animation-duration:.9s}
+.hero.intro-play .hero-text h1 .sweep-line{animation:heroSweep 1.15s 1.45s cubic-bezier(.22,1,.36,1) both}
+.hero.intro-play .hero-text>.tag{--hd:1.55s}
+.hero.intro-play .hero-text>h3{--hd:1.80s}
+.hero.intro-play .hero-text>.chips{--hd:2.15s}
+.hero.intro-play .hero-text>.start{--hd:2.50s}
+.hero:not(.intro-play) .hero-text>h1,.hero:not(.intro-play) .hero-text>.tag,.hero:not(.intro-play) .hero-text>h3,.hero:not(.intro-play) .hero-text>.chips,.hero:not(.intro-play) .hero-text>.start{animation:none;opacity:1;transform:none}
+.hero.hero-leaving .hero-text,.hero.hero-leaving .np-label{opacity:0 !important;transform:translateY(-10px) scale(.97) !important;transition:opacity .3s ease,transform .35s ease !important}
+@keyframes heroFlow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+@keyframes heroRise{0%{opacity:0;transform:translateY(24px);filter:blur(4px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes heroSweep{0%{opacity:0;background-position:135% 0}18%{opacity:1}82%{opacity:1}100%{opacity:0;background-position:-35% 0}}
+@media(max-width:860px),(max-aspect-ratio:21/20){
+  .hero{flex-direction:column;justify-content:flex-end;align-items:center;padding:42vh 5vw 82px;text-align:center}
+  .hero-text{width:100%;max-width:100%;padding-right:0;align-items:center;gap:10px}
+  .hero-text>*{align-self:center}
+  .hero h1{font-size:clamp(36px,9.5vw,72px)}
+  .hero h3{font-size:clamp(17px,3.2vw,24px)}
+  .hero .chips{justify-content:center;gap:6px}
+  .hero .chips span{font-size:clamp(11px,2.7vw,15px);padding:5px 11px}
+  .np-label{font-size:10.5px;padding:3px 9px}
+}
+.thanks{--a:#00F5D4;--z:#FF2E93;--bg:#2a0b4a;align-items:center;text-align:center;justify-content:safe center;gap:20px;padding:56px 6vw 92px;overflow:hidden}
+section.thanks.on{background:radial-gradient(circle at 22% 28%,rgba(123,47,247,.34),transparent 46%),radial-gradient(circle at 78% 72%,rgba(255,46,147,.30),transparent 46%),radial-gradient(circle at 50% 50%,rgba(0,245,212,.11),transparent 42%),linear-gradient(135deg,rgba(11,5,36,.84),rgba(11,5,36,.74) 52%,rgba(24,6,46,.84))}
+.thanks::before{content:"";position:absolute;left:50%;top:50%;width:min(68vw,560px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:1.5px dashed rgba(0,245,212,.22);box-shadow:0 0 80px -24px rgba(123,47,247,.45),inset 0 0 60px -26px rgba(255,46,147,.35);pointer-events:none;animation:thanksOrbit 42s linear infinite;z-index:0}
+@keyframes thanksOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.thanks>*{position:relative;z-index:1}
+.thanks>h4{align-self:center;color:#00F5D4;border-color:rgba(0,245,212,.58);background:rgba(11,5,36,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 18px -6px rgba(0,245,212,.45);--d:.08s}
+.thanks>h1{position:relative;font-size:clamp(46px,8.2vw,116px);line-height:.98;font-weight:900;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;filter:drop-shadow(0 0 28px rgba(123,47,247,.52)) drop-shadow(0 0 12px rgba(0,245,212,.22));margin:2px 0 0}
+.thanks>h1 .sweep-wrap{position:relative;display:inline-block;background-image:linear-gradient(100deg,#00F5D4 0%,#7B2FF7 34%,#FF2E93 66%,#00F5D4 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:heroFlow 9s linear infinite}
+.thanks>h1 .sweep-line{position:absolute;inset:0;background:linear-gradient(110deg,transparent 0%,transparent 38%,rgba(255,253,235,.95) 48%,rgba(0,245,212,.88) 54%,transparent 64%,transparent 100%);background-size:240% 100%;background-position:140% 0;-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;opacity:0}
+.thanks.on>h1 .sweep-line{animation:heroSweep 1.25s .55s cubic-bezier(.22,1,.36,1) both}
+.thanks .thanks-line{width:min(180px,36vw);height:3px;border-radius:999px;background:linear-gradient(90deg,#00F5D4,#7B2FF7,#FF2E93);box-shadow:0 0 16px rgba(123,47,247,.65);--d:.28s}
+.thanks.on .thanks-line,.thanks.on .thanks-sub,.thanks.on .thanks-btn{animation:heroRise .75s var(--d,.35s) cubic-bezier(.22,1,.36,1) both}
+.thanks article.thanks-quote{max-width:740px;width:100%;padding:26px 34px;border-radius:20px;border:1.5px solid rgba(0,245,212,.42);border-left:5px solid #00F5D4;background:linear-gradient(135deg,rgba(15,10,44,.72),rgba(38,12,68,.56));box-shadow:0 0 42px -12px rgba(123,47,247,.58),0 0 22px -10px rgba(0,245,212,.38),inset 0 0 24px -16px rgba(255,46,147,.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);gap:10px;--d:.42s}
+.thanks article.thanks-quote:hover{outline:2px solid #00F5D4}
+.thanks article.thanks-quote p{font-size:clamp(21px,2.5vw,32px);font-style:italic;font-weight:600;line-height:1.35;color:#f8fafc;text-shadow:0 2px 12px rgba(11,5,36,.75)}
+.thanks article.thanks-quote small{font-size:clamp(14px,1.2vw,17px);color:#00F5D4;letter-spacing:.6px;font-weight:600}
+.thanks .thanks-sub{font-size:clamp(19px,2vw,28px);font-weight:600;color:#00F5D4;text-shadow:0 0 20px rgba(0,245,212,.38);--d:.68s}
+.thanks .thanks-btn{padding:12px 28px;font-weight:700;font-size:clamp(14px,1.15vw,17px);border:0;border-radius:30px;background:linear-gradient(95deg,#FF2E93 0%,#FF5447 52%,#FF7A00 100%);color:#fff;box-shadow:0 0 26px rgba(255,46,147,.5),0 0 20px rgba(255,122,0,.35);cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;--d:.88s}
+.thanks .thanks-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 0 34px rgba(255,46,147,.66),0 0 26px rgba(255,122,0,.48);filter:brightness(1.08)}
+@media(max-width:700px){.thanks article.thanks-quote{padding:20px 22px}.thanks::before{width:84vw}}
+.team{--a:#00F5D4;--z:#FF2E93;--bg:#2a0b4a;align-items:center;text-align:center;justify-content:safe center;gap:20px;padding:56px 6vw 92px;overflow:auto}
+section.team.on{background:radial-gradient(circle at 20% 24%,rgba(123,47,247,.32),transparent 46%),radial-gradient(circle at 80% 76%,rgba(255,46,147,.28),transparent 46%),radial-gradient(circle at 50% 45%,rgba(0,245,212,.10),transparent 44%),linear-gradient(135deg,rgba(11,5,36,.84),rgba(11,5,36,.74) 52%,rgba(24,6,46,.84))}
+.team>h4{align-self:center;color:#00F5D4;border-color:rgba(0,245,212,.58);background:rgba(11,5,36,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 18px -6px rgba(0,245,212,.45);--d:.08s}
+.team>h2{align-self:center;font-size:clamp(32px,5vw,60px);line-height:1.05;font-weight:900;background-image:linear-gradient(100deg,#00F5D4 0%,#7B2FF7 34%,#FF2E93 66%,#00F5D4 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(123,47,247,.42));animation:heroFlow 9s linear infinite;--d:.16s}
+.team .team-line{width:min(160px,32vw);height:3px;border-radius:999px;background:linear-gradient(90deg,#00F5D4,#7B2FF7,#FF2E93);box-shadow:0 0 14px rgba(123,47,247,.62);margin-top:-6px;--d:.24s}
+.team.on .team-line{animation:heroRise .65s var(--d,.24s) cubic-bezier(.22,1,.36,1) both}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;max-width:980px;margin-top:4px}
+.team-card{position:relative;display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;text-align:left;background:linear-gradient(135deg,rgba(15,10,44,.78),rgba(28,14,56,.62));border:1px solid color-mix(in srgb,var(--mc) 42%,rgba(255,255,255,.14));border-left:5px solid var(--mc);box-shadow:0 0 32px -12px var(--mc),inset 0 0 18px -14px var(--mc);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.team-card:hover{transform:translateY(-3px);box-shadow:0 0 38px -6px var(--mc),inset 0 0 20px -10px var(--mc);border-color:var(--mc)}
+.team.on .team-card{animation:heroRise .65s var(--td,.3s) cubic-bezier(.22,1,.36,1) both}
+.team-num{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;color:#0B0524;background:radial-gradient(circle at 32% 28%,#fff,var(--mc) 62%);box-shadow:0 0 16px -2px var(--mc)}
+.team-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.team-name{font-size:clamp(19px,1.9vw,24px);font-weight:800;line-height:1.15;color:#f8fafc;letter-spacing:.2px}
+.team-role{font-size:clamp(12px,1vw,14px);font-weight:600;color:var(--mc);line-height:1.25}
+@media(max-width:820px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:520px){.team-grid{grid-template-columns:1fr;gap:11px}.team-card{padding:14px 16px}.team-num{flex:0 0 36px;height:36px;font-size:16px}}
+#cinemaIntro{position:fixed;inset:0;z-index:20;background:#0B0524;overflow:hidden;opacity:1;transition:opacity .85s cubic-bezier(.33,1,.68,1);pointer-events:auto;touch-action:none;user-select:none}
+#cinemaIntro.cinema-fade{opacity:0;pointer-events:none}
+#cinemaIntro.cinema-done{display:none}
+#cinemaCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;background:transparent}
+.cinema-glow{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;z-index:2;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.18);background:radial-gradient(circle at 50% 50%,rgba(255,244,196,.96) 0%,rgba(255,196,38,.86) 24%,rgba(255,46,147,.62) 52%,rgba(0,245,212,.48) 74%,rgba(11,5,36,.92) 96%);will-change:opacity,transform}
+.cinema-ui{position:absolute;inset:0;z-index:3;pointer-events:none}
+.cinema-caption{position:absolute;left:50%;top:69%;transform:translate(-50%,-50%);padding:7px 18px;border-radius:999px;border:1px solid rgba(0,245,212,.48);background:linear-gradient(135deg,rgba(11,5,36,.72),rgba(48,14,82,.56));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#e6fffb;font-size:clamp(13px,1.25vw,17px);font-weight:600;letter-spacing:.7px;white-space:nowrap;box-shadow:0 4px 20px rgba(11,5,36,.6),0 0 18px rgba(0,245,212,.22);transition:opacity .48s ease,transform .48s ease}
+#cinemaIntro.cinema-playing .cinema-caption{opacity:0;transform:translate(-50%,-50%) translateY(10px) scale(.97);pointer-events:none}
+.cinema-btn{position:absolute;left:50%;top:80%;transform:translate(-50%,-50%);pointer-events:auto;padding:14px 36px;font:700 clamp(15px,1.3vw,19px)/1.2 system-ui,sans-serif;letter-spacing:.4px;color:#fff;border:0;border-radius:999px;background:linear-gradient(95deg,#FF2E93 0%,#FF5447 52%,#FF7A00 100%);box-shadow:0 0 30px rgba(255,46,147,.58),0 0 24px rgba(255,122,0,.38),0 8px 24px rgba(11,5,36,.55);cursor:pointer;transition:transform .24s ease,box-shadow .24s ease,filter .24s ease,opacity .42s ease}
+.cinema-btn:hover{transform:translate(-50%,-50%) translateY(-2px) scale(1.03);box-shadow:0 0 40px rgba(255,46,147,.75),0 0 30px rgba(255,122,0,.55),0 10px 26px rgba(11,5,36,.6);filter:brightness(1.08)}
+.cinema-btn:focus-visible{outline:2px solid #00F5D4;outline-offset:4px}
+#cinemaIntro.cinema-playing .cinema-btn{opacity:0;transform:translate(-50%,-50%) translateY(14px) scale(.96);pointer-events:none}
+.cinema-hud{position:absolute;right:26px;bottom:24px;display:flex;align-items:center;gap:10px}
+.cinema-stage{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,184,0,.45);background:linear-gradient(135deg,rgba(11,5,36,.78),rgba(42,16,66,.60));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#ffe8a3;font-size:clamp(12px,1.08vw,14px);font-weight:700;letter-spacing:.6px;white-space:nowrap;box-shadow:0 4px 18px rgba(11,5,36,.54),0 0 14px rgba(255,184,0,.20);transition:opacity .35s ease,transform .35s ease,border-color .45s ease,color .45s ease,box-shadow .45s ease}
+.cinema-stage.is-surface{border-color:rgba(255,46,147,.55);color:#ffd2e8;box-shadow:0 4px 18px rgba(11,5,36,.54),0 0 16px rgba(255,46,147,.26)}
+.cinema-stage.is-nano{border-color:rgba(0,245,212,.72);color:#cafff6;box-shadow:0 4px 18px rgba(11,5,36,.54),0 0 18px rgba(0,245,212,.30)}
+.cinema-stage.swap{opacity:0;transform:translateY(4px)}
+.cinema-scale{min-width:146px;padding:10px 16px;border-radius:14px;border:1px solid rgba(0,245,212,.40);background:linear-gradient(135deg,rgba(11,5,36,.76),rgba(34,12,62,.58));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(11,5,36,.58),0 0 18px rgba(123,47,247,.25);display:flex;flex-direction:column;align-items:flex-end;gap:5px;transition:border-color .5s ease,box-shadow .5s ease,opacity .6s ease}
+.cinema-scale.at-nano{border-color:rgba(0,245,212,.88);box-shadow:0 6px 26px rgba(11,5,36,.62),0 0 24px rgba(0,245,212,.46)}
+.cinema-scale-lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#a5f3fc;opacity:.85}
+.cinema-scale-val{font-size:clamp(20px,2vw,28px);font-weight:800;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(0,245,212,.38)}
+.cinema-scale-bar{width:118px;height:4px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.cinema-scale-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#FFB800,#FF2E93,#00F5D4);box-shadow:0 0 10px rgba(0,245,212,.6)}
+.cinema-np-lbl{position:absolute;left:50%;top:81%;transform:translate(-50%,-50%) translateY(10px);padding:8px 22px;border-radius:999px;border:1px solid rgba(255,214,102,.65);background:linear-gradient(135deg,rgba(11,5,36,.80),rgba(52,16,74,.62));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff6d6;font-size:clamp(14px,1.4vw,20px);font-weight:700;letter-spacing:.4px;white-space:nowrap;box-shadow:0 6px 26px rgba(11,5,36,.62),0 0 24px rgba(255,184,0,.36),0 0 16px rgba(0,245,212,.22);opacity:0;transition:opacity .48s cubic-bezier(.22,1,.36,1),transform .48s cubic-bezier(.22,1,.36,1)}
+.cinema-np-lbl.show{opacity:1;transform:translate(-50%,-50%) translateY(0)}
+.cinema-speck-lbl{position:absolute;left:0;top:0;padding:5px 13px;border-radius:999px;border:1px solid rgba(0,245,212,.52);background:linear-gradient(135deg,rgba(11,5,36,.78),rgba(30,14,60,.58));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#dcfff9;font-size:clamp(11px,1.02vw,14px);font-weight:600;letter-spacing:.35px;white-space:nowrap;box-shadow:0 4px 18px rgba(11,5,36,.55),0 0 14px rgba(0,245,212,.22);opacity:1;will-change:transform,opacity;pointer-events:none}
+body.cinema-hold .hero.intro-play .hero-veil,body.cinema-hold .hero.intro-play .hero-text>h1,body.cinema-hold .hero.intro-play .hero-text>.tag,body.cinema-hold .hero.intro-play .hero-text>h3,body.cinema-hold .hero.intro-play .hero-text>.chips,body.cinema-hold .hero.intro-play .hero-text>.start,body.cinema-hold .hero.intro-play .hero-text h1 .sweep-line{animation-play-state:paused !important}
+#cinemaIntro.cinema-fade .cinema-ui{opacity:0;transition:opacity .45s ease}
+#cinemaIntro.cinema-outro{transition:opacity .42s cubic-bezier(.33,1,.68,1)}
+#cinemaIntro.cinema-outro.cinema-fade{transition:opacity .72s cubic-bezier(.33,1,.68,1)}
+#cinemaIntro.cinema-outro .cinema-caption,#cinemaIntro.cinema-outro .cinema-btn,#cinemaIntro.cinema-outro .cinema-speck-lbl,#cinemaIntro.cinema-outro .cinema-np-lbl{opacity:0 !important;pointer-events:none !important;transition:none !important}
+#cinemaIntro.cinema-outro .cinema-ui{opacity:1}
+#cinemaIntro.cinema-outro.cinema-fade .cinema-ui{opacity:0;transition:opacity .48s ease}
+@media(max-width:600px){.cinema-hud{right:14px;bottom:16px;gap:7px}.cinema-stage{font-size:11px;padding:6px 10px}.cinema-scale{min-width:118px;padding:8px 12px}.cinema-scale-bar{width:90px}.cinema-caption{top:67%}.cinema-btn{top:79%;padding:12px 28px}.cinema-np-lbl{top:72%;font-size:13px;padding:7px 14px}.cinema-speck-lbl{font-size:10.5px;padding:4px 10px}}
+</style></head><body><div id="cinemaIntro" role="dialog" aria-label="Zooming into the nanoscale"><canvas id="cinemaCanvas" aria-hidden="true"></canvas><div class="cinema-glow" id="cinemaGlow" aria-hidden="true"></div><div class="cinema-ui"><div class="cinema-speck-lbl" id="cinemaSpeckLbl">Gold dust, about 100 µm</div><div class="cinema-caption">Zooming into the nanoscale</div><button class="cinema-btn" id="cinemaStart" type="button">Begin journey</button><div class="cinema-np-lbl" id="cinemaNpLbl">Gold nanoparticle, about 10 nm</div><div class="cinema-hud"><span class="cinema-stage" id="cinemaStage">Gold dust</span><div class="cinema-scale" id="cinemaScale" aria-live="polite"><span class="cinema-scale-lbl">Scale</span><span class="cinema-scale-val" id="cinemaScaleVal">100 µm</span><div class="cinema-scale-bar" aria-hidden="true"><div class="cinema-scale-fill" id="cinemaScaleFill"></div></div></div></div></div></div><canvas id="bg" aria-hidden="true"></canvas><section class="hero on intro-play"><canvas id="heroCanvas" aria-hidden="true"></canvas><div class="hero-veil" aria-hidden="true"></div><div class="hero-flash" id="heroFlash" aria-hidden="true"></div><div class="hero-text"><p class="tag">A group presentation · Nanoscience</p><h1><span class="sweep-wrap">NANO<br>PARTICLES<span class="sweep-line" aria-hidden="true">NANO<br>PARTICLES</span></span></h1><h3>Tiny particles, big possibilities</h3><p class="chips"><span>1–100 nm</span><span>Properties</span><span>Applications</span><span>Future</span></p><button class="start" id="heroStart">Start exploring →</button></div><div class="np-label" id="lblGold">Gold nanoparticle</div><div class="np-label" id="lblSize">1–100 nm</div><div class="np-label" id="lblArea">High surface area</div></section><section class="team"><h4>Group Presentation · Team</h4><h2>Minds Behind the Nano</h2><span class="team-line" aria-hidden="true"></span><div class="team-grid"><div class="team-card" style="--mc:#22d3ee;--td:.28s"><span class="team-num">1</span><div class="team-info"><span class="team-name">Ganavi</span><span class="team-role">Introduction</span></div></div><div class="team-card" style="--mc:#c084fc;--td:.38s"><span class="team-num">2</span><div class="team-info"><span class="team-name">Prachi</span><span class="team-role">Types, Structure &amp; Preparation</span></div></div><div class="team-card" style="--mc:#fbbf24;--td:.48s"><span class="team-num">3</span><div class="team-info"><span class="team-name">Jeshith</span><span class="team-role">Properties</span></div></div><div class="team-card" style="--mc:#34d399;--td:.58s"><span class="team-num">4</span><div class="team-info"><span class="team-name">Gautham</span><span class="team-role">Characterization &amp; Applications</span></div></div><div class="team-card" style="--mc:#a3e635;--td:.68s"><span class="team-num">5</span><div class="team-info"><span class="team-name">Gaurav Madesh</span><span class="team-role">Environment, Energy &amp; Research</span></div></div><div class="team-card" style="--mc:#fb7185;--td:.78s"><span class="team-num">6</span><div class="team-info"><span class="team-name">Garvit</span><span class="team-role">Impact &amp; Future</span></div></div></div></section><section class="one"><h4>Ganavi · Introduction</h4><h2>What are nanomaterials?</h2><article style="--d:.3s"><p>Nanomaterials have at least one dimension in the nanoscale, while nanoparticles have all three.</p><ul><li>The word “nano” comes from the Greek word for dwarf.</li><li>Particles smaller than 100 nm have far more surface atoms.</li><li>They can be natural, such as volcanic ash and sea spray, or engineered.</li><li>For example, silver nanoparticles are widely used engineered particles.</li><li>Physics, chemistry, biology, and engineering all study these materials together.</li></ul></article><aside>Amazing fact: Your body uses nanostructures: ferritin, a protein cage about 12 nm wide, stores iron.</aside></section><section class="one has-flow"><h4>Ganavi · Introduction</h4><h2>The nanoscale</h2><article style="--d:.3s"><p>The nanoscale spans 1–100 nm, and one nanometre is one billionth of a metre.</p><ul><li>For comparison, a human hair is about 80,000 nm wide.</li><li>A red blood cell is about 7,000 nm across.</li><li>This scale matches viruses and large molecules; for example, DNA is 2 nm wide.</li><li>As a result, quantum effects and surface forces become important here.</li></ul></article><div class="flow-label">Smallest → largest</div><div class="flow" aria-label="Scale sequence from DNA to human hair"><span class="flow-box">2 nm DNA Strand</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">1–100 nm Nanoparticles</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">7,000 nm Red Blood Cell</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">80,000 nm Human Hair</span></div><aside>Amazing fact: Your fingernails grow about 1 nm every second.</aside></section><section class="one has-flow tight"><h4>Ganavi · Introduction</h4><h2>History</h2><article style="--d:.3s"><p>Artisans and scientists have used and studied nanoscale materials for many centuries.</p><ul><li>The 4th-century Lycurgus Cup and medieval stained glass used metal nanoparticles for colour.</li><li>Faraday studied gold colloids in 1857, and Feynman gave his talk in 1959.</li><li>The term “nanotechnology” first came into use in 1974.</li><li>In 1981, the scanning tunnelling microscope let scientists see atoms.</li><li>Researchers found C60 fullerene in 1985 and invented the atomic force microscope in 1986.</li><li>Iijima reported carbon nanotubes in 1991, and scientists isolated graphene in 2004.</li></ul></article><div class="flow" aria-label="History timeline flow"><span class="flow-box">4th c. Lycurgus Cup</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">1857 Gold Colloids</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">1959 Feynman’s Talk</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">1974 “Nanotechnology” Term</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">2004 Graphene Isolated</span></div><aside>Did you know? A sheet of paper is about 100,000 nm thick.</aside></section><section class="one has-flow"><h4>Prachi · Types, Structure &amp; Preparation</h4><h2>Classification</h2><article style="--d:.3s"><p>Nanomaterials are classified by their dimensions (0D to 3D) or their material type.</p><ul><li>By dimension, examples are 0D fullerenes, 1D nanotubes, 2D graphene, and 3D structures.</li><li>Metal nanomaterials include gold and silver.</li><li>Metal oxides include ZnO, TiO2, and Fe3O4.</li><li>Carbon nanomaterials include fullerenes and nanotubes.</li><li>Ceramic examples include silica and alumina.</li><li>Organic nanomaterials include liposomes and dendrimers.</li><li>In addition, polymer nanoparticles can carry and slowly release drugs.</li></ul></article><div class="flow-label">Classification by dimension</div><div class="flow cards-grid" aria-label="Classification by dimension"><span class="flow-box">0D Fullerenes</span><span class="flow-box">1D Nanotubes</span><span class="flow-box">2D Graphene</span><span class="flow-box">3D Structures</span></div><aside>Amazing fact: Candle soot contains carbon nanoparticles.</aside></section><section class="one has-flow"><h4>Prachi · Types, Structure &amp; Preparation</h4><h2>Structure and size</h2><article style="--d:.3s"><p>Nanoparticles form spheres, rods, tubes, or core–shell structures, and shape affects behaviour.</p><ul><li>A core–shell particle has one material coated around another.</li><li>Particles can also be crystalline or amorphous in structure.</li><li>Smaller size creates more surface area per unit mass.</li><li>As a result, size and shape control colour, reactivity, and movement inside the body.</li><li>For rods and wires, aspect ratio (length to width) matters greatly.</li></ul></article><div class="flow" aria-label="Size and surface area effect"><span class="flow-box">Smaller Particle Size</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">More Surface Area</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Controls Colour &amp; Reactivity</span></div><aside>Amazing fact: One gram of graphene has a theoretical surface area of about 2,630 m², roughly ten tennis courts.</aside></section><section class="one has-flow tight"><h4>Prachi · Types, Structure &amp; Preparation</h4><h2>Preparation process</h2><article style="--d:.3s"><p>Nanoparticles are made by breaking down bulk material or building up from atoms.</p><ul><li>Top-down methods use ball milling or lithography, which can leave surface defects.</li><li>Bottom-up methods use sol–gel or chemical vapour deposition for finer size control.</li><li>Other synthesis methods include physical vapour deposition and laser ablation.</li><li>Green synthesis uses plant extracts or microbes to make nanoparticles.</li><li>Capping agents stop the tiny particles from clumping together.</li><li>Overall, choosing a method depends on cost, purity, size, and scale.</li></ul></article><div class="flow stack" aria-label="Top-down and bottom-up synthesis flows"><div class="flow-row" data-label="Top-down"><span class="flow-box">Bulk Material</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Ball Milling, Lithography</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Nanoparticles</span></div><div class="flow-row" data-label="Bottom-up"><span class="flow-box">Atoms</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Sol–Gel, Chemical Vapour Deposition</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Nanoparticles</span></div></div><aside>Did you know? Cutting a 1 cm cube into 10 nm cubes gives a million times more surface area.</aside></section><section class="one has-flow"><h4>Jeshith · Properties</h4><h2>Physical and chemical properties</h2><article style="--d:.3s"><p>Nanoparticles have high surface area, greater reactivity, better catalysis, and often lower melting points.</p><ul><li>A 10 nm particle has ten times the surface area per gram of 100 nm.</li><li>As a result, nano gold works very well as a catalyst.</li><li>In addition, surface charge, called zeta potential, affects particle stability.</li></ul></article><div class="flow stack" aria-label="Why size matters cause and effect"><div class="flow-row"><span class="flow-box">10 nm Particle</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">High Surface Area</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Higher Reactivity</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Better Catalysis</span></div><div class="flow-row"><span class="flow-box">Smaller Size</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">More Surface Atoms</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Less Heat to Melt</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Often Lower Melting Point</span></div></div><aside>Amazing fact: Aluminium nanoparticles are so reactive that they are studied as rocket fuel additives.</aside></section><section class="one has-flow"><h4>Jeshith · Properties</h4><h2>Optical properties</h2><article style="--d:.3s"><p>Nanoparticles interact strongly with light, producing unusual colours and useful optical effects.</p><ul><li>Their colour depends on particle size, shape, and surrounding environment.</li><li>For example, gold nanoparticles look red or purple, and quantum dots shift colour.</li><li>In metals, these colours come from surface plasmon resonance.</li><li>Light scattering creates the Tyndall effect, while ZnO and TiO2 absorb UV light.</li><li>Because of this, they power biosensors, pregnancy test strips, and QLED screens.</li></ul></article><div class="flow" aria-label="Optical property cause and use"><span class="flow-box">Size, Shape, Surroundings</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Optical Colour Change</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Biosensors, QLED Screens</span></div><aside>Amazing fact: The Lycurgus Cup looks green in reflected light but red when lit from behind.</aside></section><section class="one"><h4>Jeshith · Properties</h4><h2>Electrical, magnetic, mechanical properties</h2><article style="--d:.3s"><p>At the nanoscale, materials gain tunable conductivity, special magnetism, and very high strength.</p><ul><li>Tiny iron oxide particles show superparamagnetism and lose magnetism without a field.</li><li>Therefore, magnetic particles can be guided or separated using a magnet.</li><li>For example, they are used as contrast agents in MRI scans.</li><li>Smaller metal grains usually make materials harder.</li><li>In addition, carbon nanotubes are very strong and conduct heat well.</li></ul></article><aside>Did you know? Bulk gold melts at 1064 °C; gold particles a few nm wide melt far lower.</aside></section><section class="one has-flow"><h4>Gautham · Characterization &amp; Applications</h4><h2>Characterization process</h2><article style="--d:.3s"><p>Scientists combine several techniques to study the size, shape, and composition of nanoparticles.</p><ul><li>SEM and TEM are electron microscopes that show particle shape and size.</li><li>However, electron microscopes usually need a vacuum to operate.</li><li>XRD shows crystal structure, AFM maps surfaces, and DLS measures size in liquid.</li><li>UV–Vis measures optical absorption, and FTIR identifies surface chemical groups.</li><li>In addition, EDX identifies which chemical elements are present.</li><li>Because no single method tells everything, scientists combine multiple techniques.</li></ul></article><div class="flow-label">Four ways to study nanoparticles</div><div class="flow cards-grid" aria-label="Four ways to study nanoparticles"><span class="flow-box">SEM / TEM Size</span><span class="flow-box">XRD Crystal Structure</span><span class="flow-box">AFM Surface Map</span><span class="flow-box">DLS Liquid Size</span></div><aside>Amazing fact: The inventors of the scanning tunnelling microscope shared the 1986 Nobel Prize in Physics.</aside></section><section class="one has-flow"><h4>Gautham · Characterization &amp; Applications</h4><h2>Medicine</h2><article style="--d:.3s"><p>Nanoparticles support targeted drug delivery, mRNA vaccines, medical imaging, and cancer therapy.</p><ul><li>Lipid nanoparticles carry mRNA into cells inside vaccines.</li><li>Targeted delivery helps medicine reach specific sites and reduces side effects.</li><li>For example, Doxil is a liposomal drug used for cancer.</li><li>Gold and silver nanoparticles enable rapid tests and antimicrobial coatings.</li><li>However, safety testing is required before any clinical use.</li></ul></article><div class="flow" aria-label="Targeted drug delivery flow"><span class="flow-box">Targeted Drug Delivery</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Reaches Specific Site</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Fewer Side Effects</span></div><aside>Amazing fact: The red or pink line in many pregnancy tests comes from gold nanoparticles.</aside></section><section class="one has-flow"><h4>Gautham · Characterization &amp; Applications</h4><h2>Electronics and agriculture</h2><article style="--d:.3s"><p>Nanotechnology improves both electronic devices and modern farming practices.</p><ul><li>Computer chips use tiny transistors only nanometres in size.</li><li>Displays benefit too, and silver nanoparticles are used in some conductive inks.</li><li>In agriculture, nanosensors track soil moisture and crop nutrients.</li><li>Nano-fertilisers and pesticides feed crops slowly through controlled release.</li><li>As a result, farmers achieve precise delivery with less waste.</li></ul></article><div class="flow-label">In agriculture</div><div class="flow" aria-label="Controlled release in agriculture"><span class="flow-box">Nanosensors Track Soil</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Slow Controlled Release</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Precise Delivery</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Less Waste</span></div><aside>Did you know? COVID-19 mRNA vaccines use lipid nanoparticles to carry mRNA into cells.</aside></section><section class="one has-flow"><h4>Gaurav Madesh · Environment, Energy &amp; Research</h4><h2>Environmental protection</h2><article style="--d:.3s"><p>Nanomaterials help protect the environment by detecting toxins and cleaning up pollution.</p><ul><li>Nanosensors detect harmful toxins, while catalysts help cut pollution.</li><li>Iron nanoparticles treat contaminated groundwater, and adsorbents capture heavy metals.</li><li>For example, TiO2 breaks down pollutants under UV light.</li><li>Photocatalysts also help clean air and make self-cleaning glass.</li><li>In addition, catalytic converters use tiny platinum-group metal particles.</li></ul></article><div class="flow" aria-label="Environmental cleanup flow"><span class="flow-box">Detect Toxins</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Break Down Contaminants</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Cut Pollution</span></div><aside>Amazing fact: Lotus leaves stay clean because of tiny surface structures, now copied in self-cleaning coatings.</aside></section><section class="one"><h4>Gaurav Madesh · Environment, Energy &amp; Research</h4><h2>Solar and storage</h2><article style="--d:.3s"><p>Nanostructures improve light capture in solar cells and speed up energy storage.</p><ul><li>Better light capture helps solar cells work more effectively.</li><li>For example, perovskite nanocrystals are studied for solar cells.</li><li>Nanostructured electrodes help batteries and supercapacitors charge faster.</li><li>Silicon nanostructures can also increase battery capacity.</li><li>Nanocatalysts aid fuel cells and hydrogen production, while lightweight materials save fuel.</li></ul></article><aside>Amazing fact: Some solar cells use TiO2 nanoparticles with berry juice as the light-absorbing dye.</aside></section><section class="one"><h4>Gaurav Madesh · Environment, Energy &amp; Research</h4><h2>Research examples</h2><article style="--d:.3s"><p>Key research examples include graphene sheets, quantum dots, and nanofilter membranes.</p><ul><li>Graphene is a strong sheet that conducts heat and electricity very well.</li><li>Therefore, graphene is useful in sensors and composite materials.</li><li>Quantum dots create bright displays and support bio-imaging.</li><li>Their colour changes with size, and quantum dots earned the 2023 Chemistry Nobel Prize.</li><li>Meanwhile, nanofilter membranes clean water by removing salts, dyes, and microbes.</li></ul></article><aside>Did you know? Graphene is one atom thick, yet about 200 times stronger than steel.</aside></section><section class="one"><h4>Garvit · Impact &amp; Future</h4><h2>Pros and cons</h2><article style="--d:.3s"><p>Nanoparticles offer strong benefits, yet they also bring costs and practical challenges.</p><ul><li>On the positive side, they are efficient, strong, and precise.</li><li>They give high performance and new functions using less material.</li><li>For example, ZnO and TiO2 are used in sunscreens.</li><li>However, production is costly, energy-hungry, hard to scale, and risks remain unclear.</li><li>In addition, particles clump and are hard to recover and recycle.</li></ul></article><aside>Amazing fact: A 2006 study reported carbon nanotubes in a centuries-old Damascus steel sword.</aside></section><section class="one has-flow"><h4>Garvit · Impact &amp; Future</h4><h2>Environment and toxicity</h2><article style="--d:.3s"><p>Some nanoparticles can enter cells, harm health, or build up in nature.</p><ul><li>People can be exposed through inhalation, skin contact, or swallowing.</li><li>Once inside cells, some particles can cause oxidative stress.</li><li>Effects depend on dose, size, shape, and surface coating.</li><li>In nature, particles may build up in soil, water, and food chains.</li><li>Therefore, safe disposal, long-term studies, and ventilation, masks, and gloves matter.</li></ul></article><div class="flow" aria-label="Exposure and toxicity flow"><span class="flow-box">Inhalation, Skin Contact, Swallowing</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Enter Cells</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">May Cause Oxidative Stress</span></div><aside>Amazing fact: Sea spray, volcanoes and forest fires all release natural nanoparticles.</aside></section><section class="one has-flow"><h4>Garvit · Impact &amp; Future</h4><h2>Future and conclusion</h2><article style="--d:.3s"><p>Nanotechnology promises smart medicine, clean energy, and faster electronics if developed responsibly.</p><ul><li>In research, scientists are exploring nanorobots and smart sensors.</li><li>Other active research areas include personalised medicine and smart packaging.</li><li>However, society needs clear rules, labelling, and life-cycle testing.</li><li>Responsible use requires teamwork from scientists, industry, and government.</li><li>In conclusion, small size brings big change, so we must innovate safely.</li></ul></article><div class="flow" aria-label="Responsible innovation sequence"><span class="flow-box">Life-Cycle Testing</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Clear Rules &amp; Labelling</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-box">Innovate Safely</span></div><aside>Did you know? One type of carbon nanotube (MWCNT-7) is classed as possibly carcinogenic.</aside></section><section class="thanks"><h4>Group Presentation · Nanoparticles</h4><h1><span class="sweep-wrap">Thank You<span class="sweep-line" aria-hidden="true">Thank You</span></span></h1><span class="thanks-line" aria-hidden="true"></span><article class="thanks-quote"><p>“There’s plenty of room at the bottom.”</p><small>— Richard P. Feynman, 1959</small></article><p class="thanks-sub">Any questions?</p><button class="thanks-btn" id="backStart">↺ Back to start</button></section><nav><button id="p" aria-label="Previous slide">←</button><span id="n"></span><button id="x" aria-label="Next slide">→</button></nav><button id="f">Full screen</button>
+<script>
+const s=document.querySelectorAll('section');let c=0;
+function go(k){c=Math.max(0,Math.min(s.length-1,k));s.forEach((e,i)=>e.classList.toggle('on',i==c));n.textContent=(c+1)+' / '+s.length}
+p.onclick=()=>go(c-1);x.onclick=()=>go(c+1);f.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+onkeydown=e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(c+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(c-1)}};
+let t;ontouchstart=e=>t=e.touches[0].clientX;ontouchend=e=>{const d=e.changedTouches[0].clientX-t;if(Math.abs(d)>60)go(c+(d<0?1:-1))};
+const T=[['#22d3ee','#60a5fa','#0e3a5c'],['#c084fc','#f472b6','#3b1760'],['#fbbf24','#fb7185','#4a2410'],['#34d399','#22d3ee','#0b4236'],['#a3e635','#2dd4bf','#24420f'],['#fb7185','#c084fc','#4c1538']];
+let mi=0;s.forEach(e=>{if(!e.classList.contains('hero')&&!e.classList.contains('team')&&!e.classList.contains('thanks')){const t=T[mi/3|0]||T[T.length-1];['--a','--z','--bg'].forEach((k,j)=>e.style.setProperty(k,t[j]));mi++}});
+const bs=document.getElementById('backStart');if(bs)bs.onclick=()=>go(0);
+go(0);
+const g=bg.getContext('2d');let W,H,P;
+function size(){W=bg.width=innerWidth;H=bg.height=innerHeight;P=Array.from({length:Math.min(90,W*H/14000|0)},()=>({x:Math.random()*W,y:Math.random()*H,u:Math.random()-.5,v:Math.random()-.5,r:2+Math.random()*4}))}
+function draw(){g.clearRect(0,0,W,H);
+const a=34,h=a*Math.sqrt(3);g.strokeStyle='rgba(120,160,255,.09)';g.lineWidth=1;
+for(let i=0;i*a*1.5<W+a;i++)for(let j=0;j*h<H+h;j++){g.beginPath();for(let k=0;k<7;k++)g.lineTo(i*a*1.5+a*Math.cos(k*Math.PI/3),j*h+(i%2)*h/2+a*Math.sin(k*Math.PI/3));g.stroke()}
+P.forEach((p,i)=>{p.x=(p.x+p.u+W)%W;p.y=(p.y+p.v+H)%H;
+for(const q of P.slice(i+1)){const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){g.strokeStyle=`rgba(34,211,238,${.35*(1-d/130)})`;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke()}}
+g.fillStyle=i%3?'rgba(34,211,238,.7)':'rgba(167,139,250,.8)';g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()});
+requestAnimationFrame(draw)}
+onresize=size;size();draw();
+
+const R=Math.random,F=(1+Math.sqrt(5))/2,cy='#22d3ee',pu='#c084fc',ye='#fbbf24',gr='#34d399',pk='#fb7185';
+const ball=(n,rad,col,r)=>Array.from({length:n},(_,i)=>{const y=1-2*(i+.5)/n,q=Math.sqrt(1-y*y),a=i*2.39996;return[rad*q*Math.cos(a),rad*y,rad*q*Math.sin(a),r,col]});
+function bucky(){const o=[],k=new Set();for(const b of[[0,1,3*F],[1,2+F,2*F],[F,2,F*F*F]])for(let c=0;c<3;c++)for(let m=0;m<8;m++){const v=b.map((x,i)=>m>>i&1?-x:x),p=[v[c],v[(c+1)%3],v[(c+2)%3]],id=p.join();if(!k.has(id)){k.add(id);o.push([...p,.35,cy])}}return o}
+function tube(){const o=[];for(let j=0;j<11;j++)for(let i=0;i<12;i++){const a=(i+(j%2)/2)*Math.PI/6;o.push([2*Math.cos(a),(j-5)*.9,2*Math.sin(a),.22,gr])}return o}
+function dna(){const o=[];for(let i=0;i<24;i++){const a=i*.55,y=(i-11.5)*.45,x=2*Math.cos(a),z=2*Math.sin(a);o.push([x,y,z,.35,cy],[-x,y,-z,.35,pk],[x/3,y,z/3,.16,'#e2e8f0'],[-x/3,y,-z/3,.16,'#e2e8f0'])}return o}
+function cubes(){const o=[];for(const x of[-1,0,1])for(const y of[-1,0,1])for(const z of[-1,0,1])o.push([x*2,y*2,z*2,.65,ye]);return o}
+function sheet(){const o=[];for(let i=-4;i<=4;i++)for(let j=-3;j<=3;j++){const x=i*1.5,y=(j*2+(i&1))*.866;o.push([x,y,0,.25,cy],[x+1,y,0,.25,cy])}return o}
+const M3={np:['Model of a nanoparticle made of many atoms',()=>[...ball(110,3,ye,.42),...ball(40,1.8,ye,.42)],0],
+dna:['DNA double helix, about 2 nm wide',dna,0],c60:['Buckyball (C60): 60 carbon atoms',bucky,2.1],
+tube:['Carbon nanotube',tube,1.4],core:['Core–shell nanoparticle (shell shown open)',()=>[...ball(60,1.5,ye,.5),...ball(150,3.2,pu,.3).filter(p=>p[0]<1||p[2]<0)],0],
+cube:['More, smaller pieces mean more surface',cubes,0],qd:['Quantum dots: size changes colour',()=>[[-3,1,0,.7,'#60a5fa'],[-1,-1.5,1,1,gr],[1.5,1.5,-1,1.3,ye],[2.5,-1.5,0,1.7,'#ef4444']],0],
+lipo:['Liposome: a drug carrier with a lipid bilayer',()=>[...ball(150,3.2,cy,.3).filter(p=>p[2]<1.5),...ball(90,2.4,pu,.3).filter(p=>p[2]<1.1),...ball(12,1,pk,.3)],0],
+gra:['Graphene: a one-atom-thick carbon sheet',sheet,1.1]};
+const figs=[];
+for(const[i,k]of[[2,'np'],[3,'dna'],[4,'c60'],[5,'tube'],[6,'core'],[7,'cube'],[9,'qd'],[10,'tube'],[12,'lipo'],[16,'gra']]){
+const[cap,make,bond]=M3[k],el=document.createElement('figure');el.innerHTML='<canvas width="700" height="700"></canvas><figcaption>'+cap+'</figcaption>'+(k==='qd'?'<div class="qd-photo"><img src="/assets/aistudio/image_25b17ed8.png" alt="Lycurgus Cup showing green in reflected light and red when lit from behind"><span>Lycurgus Cup (4th century)</span></div>':'');if(k==='qd')el.classList.add('qd-combo');s[i].classList.add('fig');s[i].append(el);
+const a=make(),B=[];a.forEach((p,m)=>a.forEach((q,n)=>{if(n>m&&Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])<=(k=='tube'?1.3:bond))B.push([m,n])}));
+figs[i]={g:el.firstChild.getContext('2d'),k,a,B,S:300/Math.max(...a.map(p=>Math.hypot(p[0],p[1],p[2])+p[3]))}}
+function drawDnaHelix(g,t){
+  g.clearRect(0,0,700,700);
+  const cx=350,cy=350,rad=126,halfH=268,turns=2.05,rot=t/3200,tilt=.20;
+  const ct=Math.cos(tilt),st=Math.sin(tilt),fov=1150;
+  const projPt=(x,y,z)=>{
+    const tx=x*ct-y*st,ty=x*st+y*ct;
+    const p=fov/(fov-z);
+    return{x:cx+tx*p,y:cy+ty*p,z,p};
+  };
+  const sampleStrand=(phase,s)=>{
+    const y=-halfH+s*halfH*2;
+    const ang=rot+phase+s*turns*Math.PI*2;
+    return projPt(rad*Math.cos(ang),y,rad*Math.sin(ang));
+  };
+  const items=[];
+  // Smooth continuous twisting backbones (72 finely sampled segments per strand)
+  const segs=72;
+  for(let s=0;s<segs;s++){
+    const f0=s/segs,f1=(s+1)/segs;
+    const a0=sampleStrand(0,f0),a1=sampleStrand(0,f1);
+    const b0=sampleStrand(Math.PI,f0),b1=sampleStrand(Math.PI,f1);
+    items.push({kind:'seg',p0:a0,p1:a1,z:(a0.z+a1.z)/2,col:'#22d3ee',hi:'#cffafe'});
+    items.push({kind:'seg',p0:b0,p1:b1,z:(b0.z+b1.z)/2,col:'#f472b6',hi:'#fce7f3'});
+  }
+  // 14 evenly spaced base-pair rungs with colour-coded complementary halves & backbone beads
+  const rungs=14;
+  const pairs=[['#22d3ee','#fbbf24'],['#34d399','#f472b6']];
+  for(let i=0;i<rungs;i++){
+    const f=(i+.5)/rungs;
+    const pa=sampleStrand(0,f),pb=sampleStrand(Math.PI,f);
+    const pm={x:(pa.x+pb.x)/2,y:(pa.y+pb.y)/2,z:(pa.z+pb.z)/2,p:(pa.p+pb.p)/2};
+    const [c1,c2]=pairs[i%2];
+    items.push({kind:'rung',p0:pa,p1:pm,z:(pa.z+pm.z)/2,col:c1});
+    items.push({kind:'rung',p0:pm,p1:pb,z:(pm.z+pb.z)/2,col:c2});
+    items.push({kind:'bead',pt:pa,z:pa.z+.5,col:'#22d3ee',r:10.5});
+    items.push({kind:'bead',pt:pb,z:pb.z+.5,col:'#f472b6',r:10.5});
+  }
+  items.sort((u,v)=>u.z-v.z);
+  g.lineCap='round';
+  for(const it of items){
+    const df=Math.max(.38,Math.min(1,.70+(it.z/(rad*2.2))));
+    if(it.kind==='seg'){
+      const w=14*((it.p0.p+it.p1.p)/2)*(.78+.22*df);
+      g.globalAlpha=.28+.72*df;
+      g.strokeStyle=it.col;g.lineWidth=w;
+      g.beginPath();g.moveTo(it.p0.x,it.p0.y);g.lineTo(it.p1.x,it.p1.y);g.stroke();
+      g.strokeStyle=it.hi;g.lineWidth=w*.30;g.globalAlpha=.24+.48*df;
+      g.beginPath();g.moveTo(it.p0.x,it.p0.y-w*.16);g.lineTo(it.p1.x,it.p1.y-w*.16);g.stroke();
+    }else if(it.kind==='rung'){
+      const w=8.2*((it.p0.p+it.p1.p)/2);
+      g.globalAlpha=.30+.68*df;
+      g.strokeStyle=it.col;g.lineWidth=w;
+      g.beginPath();g.moveTo(it.p0.x,it.p0.y);g.lineTo(it.p1.x,it.p1.y);g.stroke();
+    }else{
+      const rr=it.r*it.pt.p;
+      g.globalAlpha=.42+.58*df;
+      const gr=g.createRadialGradient(it.pt.x-rr*.32,it.pt.y-rr*.32,rr*.08,it.pt.x,it.pt.y,rr);
+      gr.addColorStop(0,'#fff');gr.addColorStop(.38,it.col);gr.addColorStop(1,'#0b1026');
+      g.fillStyle=gr;g.beginPath();g.arc(it.pt.x,it.pt.y,rr,0,Math.PI*2);g.fill();
+    }
+  }
+  g.globalAlpha=1;
+}
+function spin(t){const o=figs[c];if(o){if(o.k==='dna'){drawDnaHelix(o.g,t)}else{const{g,a,B,S}=o,u=t/2500,C=Math.cos(u),D=Math.sin(u),E=Math.cos(.45),H=Math.sin(.45);g.clearRect(0,0,700,700);
+const P=a.map(([x,y,z,r,col])=>{const X=x*C+z*D,Z=z*C-x*D,Y=y*E-Z*H,z2=y*H+Z*E,k=1+z2*S/2200;return[350+X*S*k,350+Y*S*k,z2,r*S*k,col]});
+g.strokeStyle='#94a3b899';g.lineWidth=4;for(const[m,n]of B){g.beginPath();g.moveTo(P[m][0],P[m][1]);g.lineTo(P[n][0],P[n][1]);g.stroke()}
+for(const[x,y,,r,col]of[...P].sort((p,q)=>p[2]-q[2])){const G=g.createRadialGradient(x-r*.35,y-r*.35,r*.05,x,y,r);G.addColorStop(0,'#fff');G.addColorStop(.35,col);G.addColorStop(1,'#0b1026');g.fillStyle=G;g.beginPath();g.arc(x,y,r,0,7);g.fill()}}}
+requestAnimationFrame(spin)}
+requestAnimationFrame(spin);
+
+(()=>{
+  const hero=s[0],hc=document.getElementById('heroCanvas'),hx=hc.getContext('2d'),flash=document.getElementById('heroFlash'),startBtn=document.getElementById('heroStart');
+  const lblGold=document.getElementById('lblGold'),lblSize=document.getElementById('lblSize'),lblArea=document.getElementById('lblArea');
+  if(!hc||!hx)return;
+  let hw=0,hh=0,dpr=0;
+  function sizeHero(){
+    const rect=hero.getBoundingClientRect();
+    const w=Math.max(1,Math.round(rect.width||window.innerWidth));
+    const h=Math.max(1,Math.round(rect.height||window.innerHeight));
+    const ndpr=Math.min(window.devicePixelRatio||1,2);
+    if(w===hw&&h===hh&&ndpr===dpr)return;
+    hw=w;hh=h;dpr=ndpr;
+    hc.width=Math.round(hw*dpr);hc.height=Math.round(hh*dpr);
+    hc.style.width=hw+'px';hc.style.height=hh+'px';
+    hx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  window.addEventListener('load',sizeHero);
+  window.addEventListener('resize',sizeHero);
+  const onFs=()=>{sizeHero();setTimeout(sizeHero,40);setTimeout(sizeHero,180)};
+  document.addEventListener('fullscreenchange',onFs);
+  document.addEventListener('webkitfullscreenchange',onFs);
+  if(window.ResizeObserver)new ResizeObserver(sizeHero).observe(hero);
+  sizeHero();
+
+  // Pre-render molten gold (#FFB800), sharp specular, aqua (#00F5D4) & magenta (#FF2E93) rim lights, AO shadow, and bokeh sprites
+  function makeSprite(sz,fn){const cv=document.createElement('canvas');cv.width=cv.height=sz;fn(cv.getContext('2d'),sz);return cv}
+  const S=128;
+  const goldBase=makeSprite(S,(g,n)=>{
+    const r=n*.46,cx=n/2,cy=n/2;
+    const base=g.createRadialGradient(cx-r*.34,cy-r*.34,r*.04,cx,cy,r);
+    base.addColorStop(0,'#FFFBE0');
+    base.addColorStop(.16,'#FFE066');
+    base.addColorStop(.40,'#FFB800');
+    base.addColorStop(.70,'#C96800');
+    base.addColorStop(.90,'#5E2200');
+    base.addColorStop(1,'#1E0800');
+    g.fillStyle=base;g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fill();
+    const bounce=g.createRadialGradient(cx-r*.10,cy+r*.48,r*.05,cx-r*.10,cy+r*.48,r*.56);
+    bounce.addColorStop(0,'rgba(255,184,0,.38)');
+    bounce.addColorStop(1,'rgba(255,184,0,0)');
+    g.fillStyle=bounce;g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fill();
+  });
+  const warmSpec=makeSprite(S,(g,n)=>{
+    const r=n*.46,cx=n/2,cy=n/2;
+    const sp=g.createRadialGradient(cx-r*.36,cy-r*.36,0,cx-r*.36,cy-r*.36,r*.50);
+    sp.addColorStop(0,'rgba(255,254,242,1)');
+    sp.addColorStop(.26,'rgba(255,228,120,.64)');
+    sp.addColorStop(1,'rgba(255,184,0,0)');
+    g.fillStyle=sp;g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fill();
+  });
+  const aquaRim=makeSprite(S,(g,n)=>{
+    const r=n*.46,cx=n/2,cy=n/2;
+    g.save();
+    g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.clip();
+    const outer=g.createRadialGradient(cx-r*.34,cy+r*.26,r*.28,cx,cy,r*1.04);
+    outer.addColorStop(0,'rgba(0,245,212,0)');
+    outer.addColorStop(.66,'rgba(0,245,212,0)');
+    outer.addColorStop(.86,'rgba(0,245,212,.86)');
+    outer.addColorStop(1,'rgba(182,255,244,1)');
+    g.fillStyle=outer;g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fill();
+    g.restore();
+  });
+  const magentaRim=makeSprite(S,(g,n)=>{
+    const r=n*.46,cx=n/2,cy=n/2;
+    g.save();
+    g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.clip();
+    const outer=g.createRadialGradient(cx+r*.38,cy-r*.22,r*.28,cx,cy,r*1.04);
+    outer.addColorStop(0,'rgba(255,46,147,0)');
+    outer.addColorStop(.66,'rgba(255,46,147,0)');
+    outer.addColorStop(.86,'rgba(255,46,147,.88)');
+    outer.addColorStop(1,'rgba(255,190,224,1)');
+    g.fillStyle=outer;g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fill();
+    g.restore();
+  });
+  const darkAO=makeSprite(S,(g,n)=>{
+    const r=n*.46,cx=n/2,cy=n/2;
+    g.fillStyle='rgba(11,5,36,.94)';g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fill();
+  });
+  const bokehAqua=makeSprite(96,(g,n)=>{
+    const gr=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n*.48);
+    gr.addColorStop(0,'rgba(182,255,244,.72)');
+    gr.addColorStop(.32,'rgba(0,245,212,.34)');
+    gr.addColorStop(.68,'rgba(0,245,212,.08)');
+    gr.addColorStop(1,'rgba(0,245,212,0)');
+    g.fillStyle=gr;g.beginPath();g.arc(n/2,n/2,n*.48,0,Math.PI*2);g.fill();
+  });
+  const bokehMagenta=makeSprite(96,(g,n)=>{
+    const gr=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n*.48);
+    gr.addColorStop(0,'rgba(255,198,228,.70)');
+    gr.addColorStop(.32,'rgba(255,46,147,.34)');
+    gr.addColorStop(.68,'rgba(255,46,147,.08)');
+    gr.addColorStop(1,'rgba(255,46,147,0)');
+    g.fillStyle=gr;g.beginPath();g.arc(n/2,n/2,n*.48,0,Math.PI*2);g.fill();
+  });
+  const bokehViolet=makeSprite(96,(g,n)=>{
+    const gr=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n*.48);
+    gr.addColorStop(0,'rgba(220,198,255,.64)');
+    gr.addColorStop(.34,'rgba(123,47,247,.30)');
+    gr.addColorStop(.70,'rgba(123,47,247,.07)');
+    gr.addColorStop(1,'rgba(123,47,247,0)');
+    g.fillStyle=gr;g.beginPath();g.arc(n/2,n/2,n*.48,0,Math.PI*2);g.fill();
+  });
+  const bokehGold=makeSprite(96,(g,n)=>{
+    const gr=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n*.48);
+    gr.addColorStop(0,'rgba(255,244,180,.62)');
+    gr.addColorStop(.34,'rgba(255,184,0,.26)');
+    gr.addColorStop(.70,'rgba(255,122,0,.06)');
+    gr.addColorStop(1,'rgba(255,122,0,0)');
+    g.fillStyle=gr;g.beginPath();g.arc(n/2,n/2,n*.48,0,Math.PI*2);g.fill();
+  });
+
+  // Deterministic pseudo-random helper so the crystal & scatter always look intentional
+  let seed=4217;
+  const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+
+  // Solid compact FCC gold nanoparticle cluster: exactly 177 tightly packed spherical atoms
+  const atoms=[],Rlat=4.25;
+  for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++)for(let k=-5;k<=5;k++){
+    if((i+j+k)&1)continue;
+    const d=Math.hypot(i,j,k);
+    if(d<=Rlat){
+      const sd=2.4+rnd()*4.6,ang1=rnd()*Math.PI*2,ang2=(rnd()-.5)*Math.PI;
+      atoms.push({
+        tx:i,ty:j,tz:k,
+        sx:i+Math.cos(ang1)*Math.cos(ang2)*sd*1.4,
+        sy:j+Math.sin(ang2)*sd*1.25,
+        sz:k+Math.sin(ang1)*Math.cos(ang2)*sd*1.4,
+        delay:rnd()*.36,
+        swirl:(rnd()-.5)*2.0,
+        dNorm:d/Rlat,
+        nx:i/(d||1),ny:j/(d||1),nz:k/(d||1)
+      });
+    }
+  }
+  const atomRadLat=0.72;
+
+  // Faint blurred depth bokeh particles drifting at different speeds in foreground & background
+  const bSprites=[bokehAqua,bokehMagenta,bokehViolet,bokehGold];
+  const bgBokeh=Array.from({length:10},(_,i)=>({
+    x:.52+rnd()*.46,y:.08+rnd()*.84,vx:(rnd()-.5)*.012,vy:(rnd()-.5)*.010,
+    r:26+rnd()*50,a:.12+rnd()*.11,sp:bSprites[i%4],ph:rnd()*6.28
+  }));
+  const fgBokeh=Array.from({length:6},(_,i)=>({
+    x:.54+rnd()*.42,y:.10+rnd()*.80,vx:(rnd()-.5)*.028,vy:(rnd()-.5)*.022,
+    r:44+rnd()*74,a:.09+rnd()*.09,sp:bSprites[(i+1)%4],ph:rnd()*6.28
+  }));
+
+  // Interaction & timeline state
+  let mx=0,my=0,tiltX=0,tiltY=0;
+  window.addEventListener('pointermove',e=>{
+    mx=(e.clientX/Math.max(1,window.innerWidth)-.5)*2;
+    my=(e.clientY/Math.max(1,window.innerHeight)-.5)*2;
+  },{passive:true});
+
+  const introStart=performance.now();
+  let introDone=false,zoomingOut=false,zoomStart=0,lastT=introStart;
+  const finishIntro=()=>{if(!introDone){introDone=true;hero.classList.remove('intro-play')}};
+  const hasCinema=!!document.getElementById('cinemaIntro')&&!window.__cinemaDone;
+  if(hasCinema){
+    document.body.classList.add('cinema-hold');
+    window.__releaseHeroIntro=()=>{
+      document.body.classList.remove('cinema-hold');
+      finishIntro();
+      sizeHero();
+    };
+  }else{
+    setTimeout(finishIntro,3650);
+  }
+
+  if(startBtn){
+    startBtn.addEventListener('click',e=>{
+      e.preventDefault();
+      if(zoomingOut)return;
+      finishIntro();
+      zoomingOut=true;
+      zoomStart=performance.now();
+      hero.classList.add('hero-leaving');
+      setTimeout(()=>{
+        go(1);
+        setTimeout(()=>{
+          zoomingOut=false;
+          hero.classList.remove('hero-leaving');
+          flash.style.opacity='0';
+        },420);
+      },560);
+    });
+  }
+
+  const origGo=go;
+  go=function(k){
+    if(k!==0&&!introDone)finishIntro();
+    if(k===0){zoomingOut=false;hero.classList.remove('hero-leaving');flash.style.opacity='0';sizeHero()}
+    origGo(k);
+  };
+  p.onclick=()=>go(c-1);x.onclick=()=>go(c+1);
+
+  const easeOutExpo=t=>t>=1?1:1-Math.pow(2,-9.5*t);
+  const easeInCubic=t=>t*t*t;
+
+  const proj=new Array(atoms.length);
+  for(let i=0;i<atoms.length;i++)proj[i]={x:0,y:0,z:0,r:0,ao:0,aqua:0,mag:0,spec:0,fade:1};
+
+  function renderHero(now){
+    requestAnimationFrame(renderHero);
+    const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+    if(c!==0&&!zoomingOut)return;
+    sizeHero(); // keeps aspect ratio 1:1 locked in normal, resize, and full-screen
+
+    const elapsed=(now-introStart)/1000;
+    const isNarrow=hw<=860||hw<hh*1.05;
+    // Slide-relative placement: center fixed at 72% width, 50% height on landscape slides
+    // Diameter ≈ 60% of slide height; narrow screens stack nanoparticle above text
+    const cx=isNarrow?hw*.50:hw*.72;
+    const cy=isNarrow?hh*.23:hh*.50;
+    const maxRByCol=isNarrow?Math.min(hw*.25,hh*.145):Math.min(hh*.285,hw*.205);
+    const baseR=Math.max(40,maxRByCol);
+
+    const targetTX=-my*.38,targetTY=mx*.48;
+    tiltX+=(targetTX-tiltX)*Math.min(1,dt*4.5);
+    tiltY+=(targetTY-tiltY)*Math.min(1,dt*4.5);
+
+    let camZoom=1,glowBoost=1,zp=0;
+    if(!introDone){
+      const zt=Math.min(1,elapsed/1.85);
+      camZoom=.62+.38*easeOutExpo(zt);
+      glowBoost=Math.max(0,Math.min(1,(elapsed-.95)/1.1));
+    }
+    if(zoomingOut){
+      zp=Math.min(1,(now-zoomStart)/620);
+      const ez=easeInCubic(zp);
+      camZoom=1+ez*3.8;
+      glowBoost=1+ez*1.4;
+      flash.style.opacity=String(Math.min(.60,Math.pow(zp,1.8)*.70));
+    }
+
+    hx.clearRect(0,0,hw,hh);
+
+    // Faint blurred background particles kept strictly away from text
+    const minZone=isNarrow?0:.50;
+    const zoneMask=x=>isNarrow?1:Math.max(0,Math.min(1,(x-minZone)/.12));
+    for(let i=0;i<bgBokeh.length;i++){
+      const b=bgBokeh[i];
+      b.x+=b.vx*dt;b.y+=b.vy*dt;
+      if(b.x<minZone||b.x>.98)b.vx=-b.vx;
+      if(b.y<.08||b.y>.92)b.vy=-b.vy;
+      b.x=Math.max(minZone,Math.min(.98,b.x));
+      b.y=Math.max(.08,Math.min(.92,b.y));
+      const bx=(isNarrow?b.x*.8+.1:b.x)*hw-mx*8;
+      const by=(isNarrow?b.y*.42:b.y)*hh-my*6;
+      const sz=b.r*(1+.08*Math.sin(now/1600+b.ph))*(zoomingOut?1+zp*1.1:1);
+      hx.globalAlpha=b.a*zoneMask(b.x)*(introDone?1:Math.min(1,elapsed/1.2));
+      hx.drawImage(b.sp,bx-sz,by-sz,sz*2,sz*2);
+    }
+    hx.globalAlpha=1;
+
+    // Rich aqua (#00F5D4), violet (#7B2FF7), magenta (#FF2E93) & warm molten gold (#FFB800) halo behind nanoparticle
+    const haloR=baseR*1.66*camZoom;
+    if(haloR>10&&glowBoost>.01){
+      hx.save();
+      hx.globalAlpha=glowBoost*.95;
+      const aquaHalo=hx.createRadialGradient(cx-baseR*.36*camZoom,cy+baseR*.20*camZoom,baseR*.10*camZoom,cx-baseR*.12*camZoom,cy+baseR*.08*camZoom,haloR*.92);
+      aquaHalo.addColorStop(0,'rgba(0,245,212,.28)');
+      aquaHalo.addColorStop(.50,'rgba(0,245,212,.10)');
+      aquaHalo.addColorStop(1,'rgba(0,245,212,0)');
+      hx.fillStyle=aquaHalo;hx.beginPath();hx.arc(cx-baseR*.12*camZoom,cy+baseR*.08*camZoom,haloR*.92,0,Math.PI*2);hx.fill();
+
+      const magHalo=hx.createRadialGradient(cx+baseR*.36*camZoom,cy-baseR*.22*camZoom,baseR*.12*camZoom,cx+baseR*.10*camZoom,cy-baseR*.06*camZoom,haloR*.94);
+      magHalo.addColorStop(0,'rgba(255,46,147,.32)');
+      magHalo.addColorStop(.48,'rgba(123,47,247,.16)');
+      magHalo.addColorStop(1,'rgba(123,47,247,0)');
+      hx.fillStyle=magHalo;hx.beginPath();hx.arc(cx+baseR*.10*camZoom,cy-baseR*.06*camZoom,haloR*.94,0,Math.PI*2);hx.fill();
+
+      const goldHalo=hx.createRadialGradient(cx,cy,baseR*.08*camZoom,cx,cy,baseR*1.12*camZoom);
+      goldHalo.addColorStop(0,'rgba(255,184,0,.20)');
+      goldHalo.addColorStop(.58,'rgba(255,122,0,.07)');
+      goldHalo.addColorStop(1,'rgba(255,122,0,0)');
+      hx.fillStyle=goldHalo;hx.beginPath();hx.arc(cx,cy,baseR*1.12*camZoom,0,Math.PI*2);hx.fill();
+      hx.restore();
+    }
+
+    // Slow continuous rotation + gentle mouse tilt
+    const ry=elapsed*.17+tiltY,rx=.28+Math.sin(elapsed*.31)*.06+tiltX;
+    const cyr=Math.cos(ry),syr=Math.sin(ry),cxr=Math.cos(rx),sxr=Math.sin(rx);
+    const scale=(baseR/(Rlat+atomRadLat*.42))*camZoom;
+    const fov=baseR*4.8;
+
+    // Project atoms (strictly equal X, Y, and R scale => mathematically perfect spheres)
+    for(let i=0;i<atoms.length;i++){
+      const a=atoms[i];
+      let x=a.tx,y=a.ty,z=a.tz,fade=1;
+      if(!introDone){
+        const local=Math.max(0,Math.min(1,(elapsed-a.delay)/1.42));
+        const e=easeOutExpo(local);
+        const sw=(1-e)*a.swirl;
+        const csw=Math.cos(sw),ssw=Math.sin(sw);
+        const ox=a.sx+(a.tx-a.sx)*e;
+        const oy=a.sy+(a.ty-a.sy)*e;
+        const oz=a.sz+(a.tz-a.sz)*e;
+        x=ox*csw-oz*ssw;
+        z=ox*ssw+oz*csw;
+        y=oy;
+        fade=Math.min(1,(elapsed-.02)/.42);
+      }
+      const X=x*cyr+z*syr;
+      const Z=z*cyr-x*syr;
+      const Y=y*cxr-Z*sxr;
+      const Z2=y*sxr+Z*cxr;
+      const nX=a.nx*cyr+a.nz*syr;
+      const nZ=a.nz*cyr-a.nx*syr;
+      const nY=a.ny*cxr-nZ*sxr;
+      const nZ2=a.ny*sxr+nZ*cxr;
+
+      const persp=fov/Math.max(80,fov-Z2*scale);
+      const p=proj[i];
+      p.x=cx+X*scale*persp;
+      p.y=cy+Y*scale*persp;
+      p.z=Z2;
+      p.r=atomRadLat*scale*persp;
+      p.fade=fade;
+
+      // Global warm key light (-0.5, -0.58, +0.64)
+      const keyDot=Math.max(0,nX*(-.50)+nY*(-.58)+nZ2*(.64));
+      const sil=Math.min(1,Math.hypot(nX,nY));
+      // Aqua rim light along lower-left silhouette & magenta rim light along upper-right silhouette
+      p.aqua=Math.max(0,Math.min(1,((-nX*.72+nY*.48)+.20)*sil*1.35));
+      p.mag=Math.max(0,Math.min(1,((nX*.76-nY*.40)+.22)*sil*1.35));
+      p.spec=Math.pow(keyDot,1.65);
+      // Rich spherical depth shading & core ambient occlusion
+      const depthShade=Math.max(0,Math.min(1,(-nZ2*.48+.24)+(.42*(1-a.dNorm))));
+      p.ao=Math.min(.78,depthShade*.82*(1-keyDot*.48));
+    }
+
+    proj.sort((u,v)=>u.z-v.z);
+
+    // Draw atoms back-to-front as perfect circles (equal draw width and height d)
+    const drawFade=zoomingOut?Math.max(0,1-Math.pow(zp,2.2)*.65):1;
+    for(let i=0;i<proj.length;i++){
+      const p=proj[i];
+      if(p.r<1||p.x<-p.r*2||p.x>hw+p.r*2||p.y<-p.r*2||p.y>hh+p.r*2)continue;
+      const d=p.r/0.46;
+      const ox=p.x-d*.5,oy=p.y-d*.5;
+      hx.globalAlpha=p.fade*drawFade;
+      hx.drawImage(goldBase,ox,oy,d,d);
+      if(p.ao>.04){
+        hx.globalAlpha=p.ao*p.fade*drawFade;
+        hx.drawImage(darkAO,ox,oy,d,d);
+      }
+      if(p.spec>.05){
+        hx.globalAlpha=Math.min(1,p.spec*.92)*p.fade*drawFade;
+        hx.drawImage(warmSpec,ox,oy,d,d);
+      }
+      if(p.aqua>.06){
+        hx.globalAlpha=Math.min(1,p.aqua*.94)*p.fade*drawFade;
+        hx.drawImage(aquaRim,ox,oy,d,d);
+      }
+      if(p.mag>.06){
+        hx.globalAlpha=Math.min(1,p.mag*.94)*p.fade*drawFade;
+        hx.drawImage(magentaRim,ox,oy,d,d);
+      }
+    }
+    hx.globalAlpha=1;
+
+    // Thin rotating dashed ring + 3 fine leader lines to glass labels
+    const ringR=baseR*1.15*camZoom;
+    const ringAlpha=(introDone?1:Math.max(0,Math.min(1,(elapsed-1.35)/.85)))*(zoomingOut?Math.max(0,1-zp*2.4):1);
+    if(ringAlpha>.01&&ringR>12){
+      hx.save();
+      hx.globalAlpha=ringAlpha*.72;
+      const ringGrad=hx.createLinearGradient(cx-ringR,cy-ringR,cx+ringR,cy+ringR);
+      ringGrad.addColorStop(0,'rgba(0,245,212,.90)');
+      ringGrad.addColorStop(.52,'rgba(123,47,247,.78)');
+      ringGrad.addColorStop(1,'rgba(255,46,147,.90)');
+      hx.strokeStyle=ringGrad;
+      hx.lineWidth=1.4;
+      hx.setLineDash([8,8]);
+      hx.lineDashOffset=-elapsed*14;
+      hx.beginPath();
+      hx.arc(cx,cy,ringR,0,Math.PI*2);
+      hx.stroke();
+      hx.setLineDash([]);
+      hx.restore();
+    }
+
+    // Position the three glass callout labels cleanly outside the dashed ring and draw leader lines
+    const callouts=[
+      {el:lblGold,side:'left',ang:isNarrow?-122:-118},
+      {el:lblSize,side:'right',ang:isNarrow?-24:-52},
+      {el:lblArea,side:'right',ang:isNarrow?72:60}
+    ];
+    for(let i=0;i<callouts.length;i++){
+      const co=callouts[i],el=co.el;
+      if(!el)continue;
+      const lw=el.offsetWidth||110,lh=el.offsetHeight||28;
+      const rad=co.ang*Math.PI/180;
+      const ax=cx+ringR*Math.cos(rad),ay=cy+ringR*Math.sin(rad);
+      let left=0,lcy=0,ex=0,ey=0,lx=0;
+      if(isNarrow){
+        if(i===0){
+          // Above-left outside ring, clear of top-right Full screen button
+          lcy=Math.max(lh/2+16,cy-ringR-20);
+          left=Math.max(12,Math.min(hw-lw-160,ax-lw*.65));
+          lx=left+lw;
+          ex=lx+8;
+          ey=lcy;
+        }else if(i===1){
+          // Upper-right outside ring, below Full screen button
+          lcy=Math.max(70,ay-14);
+          left=Math.min(hw-lw-10,Math.max(cx+ringR*.6,ax+10));
+          lx=left;
+          ex=lx-8;
+          ey=lcy;
+        }else{
+          // Below-right outside ring, above slide text
+          lcy=Math.min(hh*0.40-lh/2,cy+ringR+22);
+          left=Math.min(hw-lw-12,Math.max(12,cx-lw*.25));
+          lx=left+Math.min(18,lw*.25);
+          ex=lx;
+          ey=lcy-lh/2;
+        }
+      }else if(i===0){
+        // Gold nanoparticle: upper-left above ring & clear of left text
+        lcy=Math.max(lh/2+14,cy-ringR*1.10);
+        const rightEdge=Math.min(hw-18,ax-24);
+        left=Math.max(16,rightEdge-lw);
+        lx=left+lw;
+        ex=lx+12;
+        ey=lcy;
+      }else if(i===1){
+        // 1–100 nm: upper-right strictly below Full screen button
+        lcy=Math.max(82,ay-22);
+        left=Math.min(hw-lw-18,ax+26);
+        lx=left;
+        ex=lx-12;
+        ey=lcy;
+      }else{
+        // High surface area: lower-right strictly above centered bottom nav
+        lcy=Math.min(hh-74,ay+22);
+        left=Math.min(hw-lw-18,ax+22);
+        lx=left;
+        ex=lx-12;
+        ey=lcy;
+      }
+      const top=lcy-lh/2;
+      el.style.transform=`translate(${Math.round(left)}px,${Math.round(top)}px)`;
+      const la=(introDone?1:Math.max(0,Math.min(1,(elapsed-1.55-i*.14)/.55)))*(zoomingOut?Math.max(0,1-zp*2.8):1);
+      el.style.opacity=String(la);
+      if(la>.02){
+        hx.save();
+        hx.globalAlpha=la*.82;
+        hx.strokeStyle=i===0?'rgba(0,245,212,.84)':i===1?'rgba(167,139,250,.84)':'rgba(255,46,147,.82)';
+        hx.lineWidth=1.15;
+        hx.beginPath();
+        hx.moveTo(ax,ay);
+        hx.lineTo(ex,ey);
+        hx.lineTo(lx,ey);
+        hx.stroke();
+        // Tiny glowing anchor dot on the dashed ring
+        hx.fillStyle=i===0?'#00F5D4':i===1?'#a78bfa':'#FF2E93';
+        hx.shadowColor=hx.fillStyle;
+        hx.shadowBlur=8;
+        hx.beginPath();
+        hx.arc(ax,ay,3.1,0,Math.PI*2);
+        hx.fill();
+        hx.restore();
+      }
+    }
+
+    // Faint foreground blurred bokeh drifting gently in right column only
+    for(let i=0;i<fgBokeh.length;i++){
+      const b=fgBokeh[i];
+      b.x+=b.vx*dt;b.y+=b.vy*dt;
+      if(b.x<minZone||b.x>.97)b.vx=-b.vx;
+      if(b.y<.10||b.y>.90)b.vy=-b.vy;
+      b.x=Math.max(minZone,Math.min(.97,b.x));
+      b.y=Math.max(.10,Math.min(.90,b.y));
+      const bx=(isNarrow?b.x*.8+.1:b.x)*hw+mx*18;
+      const by=(isNarrow?b.y*.42:b.y)*hh+my*14;
+      const sz=b.r*(1+.10*Math.sin(now/1300+b.ph))*(zoomingOut?1+zp*2.0:1);
+      hx.globalAlpha=b.a*zoneMask(b.x)*(introDone?1:Math.min(1,elapsed/1.5));
+      hx.drawImage(b.sp,bx-sz,by-sz,sz*2,sz*2);
+    }
+    hx.globalAlpha=1;
+  }
+  requestAnimationFrame(renderHero);
+})();
+
+(()=>{
+  let startTimer=null,loopTimer=null,arriveTimer=null,clearBoxTimer=null,seq=0;
+  function clearTimers(){
+    if(startTimer){clearTimeout(startTimer);startTimer=null}
+    if(loopTimer){clearTimeout(loopTimer);loopTimer=null}
+    if(arriveTimer){clearTimeout(arriveTimer);arriveTimer=null}
+    if(clearBoxTimer){clearTimeout(clearBoxTimer);clearBoxTimer=null}
+  }
+  function resetAllFlow(){
+    document.querySelectorAll('.flow-arrow').forEach(el=>el.classList.remove('flow-done','dot-pulse'));
+    document.querySelectorAll('.flow-box').forEach(el=>el.classList.remove('flow-done','box-glow'));
+  }
+  function getRevealEnd(slide){
+    const flows=slide.querySelectorAll('.flow');
+    let maxEnd=0;
+    flows.forEach(flow=>{
+      const isStack=flow.classList.contains('stack');
+      const rows=isStack?Array.from(flow.querySelectorAll('.flow-row')):[flow];
+      rows.forEach((row,ri)=>{
+        const rd=isStack&&ri===1?850:0;
+        const count=row.children.length;
+        if(!count)return;
+        const end=rd+450+(count-1)*140+580;
+        if(end>maxEnd)maxEnd=end;
+      });
+    });
+    return maxEnd?maxEnd+200:0;
+  }
+  function scheduleFlow(idx){
+    clearTimers();
+    resetAllFlow();
+    const slide=s[idx];
+    if(!slide)return;
+    const arrows=Array.from(slide.querySelectorAll('.flow-arrow'));
+    if(!arrows.length)return;
+    const wait=getRevealEnd(slide);
+    seq=0;
+    startTimer=setTimeout(()=>{
+      if(c!==idx)return;
+      slide.querySelectorAll('.flow-arrow,.flow-box').forEach(el=>el.classList.add('flow-done'));
+      const step=()=>{
+        if(c!==idx)return;
+        arrows.forEach(a=>a.classList.remove('dot-pulse'));
+        slide.querySelectorAll('.flow-box').forEach(b=>b.classList.remove('box-glow'));
+        const arrow=arrows[seq%arrows.length];
+        seq++;
+        const nextBox=arrow.nextElementSibling&&arrow.nextElementSibling.classList.contains('flow-box')?arrow.nextElementSibling:null;
+        void arrow.offsetWidth;
+        arrow.classList.add('dot-pulse');
+        if(nextBox){
+          arriveTimer=setTimeout(()=>{
+            if(c!==idx)return;
+            void nextBox.offsetWidth;
+            nextBox.classList.add('box-glow');
+            clearBoxTimer=setTimeout(()=>nextBox.classList.remove('box-glow'),920);
+          },1260);
+        }
+        loopTimer=setTimeout(step,2000);
+      };
+      step();
+    },wait);
+  }
+  const origGo2=go;
+  go=function(k){origGo2(k);scheduleFlow(c)};
+  p.onclick=()=>go(c-1);x.onclick=()=>go(c+1);
+  scheduleFlow(c);
+})();
+
+(()=>{
+  const afSlides=new Map();
+  s.forEach((slide,idx)=>{
+    const aside=slide.querySelector('aside');
+    if(!aside||!/^\s*Amazing fact:/i.test(aside.textContent||''))return;
+    slide.classList.add('has-af');
+    aside.classList.add('af-box');
+    const ring=document.createElement('span');
+    ring.className='af-ring';
+    ring.setAttribute('aria-hidden','true');
+    aside.appendChild(ring);
+    afSlides.set(idx,{slide,aside});
+  });
+  let afStart=null,afEnd=null;
+  function clearAf(){
+    if(afStart){clearTimeout(afStart);afStart=null}
+    if(afEnd){clearTimeout(afEnd);afEnd=null}
+    afSlides.forEach(({slide})=>slide.classList.remove('af-dim-on'));
+  }
+  function scheduleAf(idx){
+    clearAf();
+    const entry=afSlides.get(idx);
+    if(!entry)return;
+    const {slide,aside}=entry;
+    afStart=setTimeout(()=>{
+      if(c!==idx)return;
+      const r=aside.getBoundingClientRect();
+      if(r.width>0&&r.height>0){
+        slide.style.setProperty('--sx',Math.round(r.left+r.width/2)+'px');
+        slide.style.setProperty('--sy',Math.round(r.top+r.height/2)+'px');
+      }
+      slide.classList.add('af-dim-on');
+      afEnd=setTimeout(()=>{
+        slide.classList.remove('af-dim-on');
+      },1000);
+    },1380);
+  }
+  const origGo3=go;
+  go=function(k){origGo3(k);scheduleAf(c)};
+  p.onclick=()=>go(c-1);x.onclick=()=>go(c+1);
+  scheduleAf(c);
+})();
+
+(()=>{
+  const overlay=document.getElementById('cinemaIntro');
+  const cv=document.getElementById('cinemaCanvas');
+  const startBtn=document.getElementById('cinemaStart');
+  const glowEl=document.getElementById('cinemaGlow');
+  const scaleBox=document.getElementById('cinemaScale');
+  const scaleVal=document.getElementById('cinemaScaleVal');
+  const scaleFill=document.getElementById('cinemaScaleFill');
+  const stageEl=document.getElementById('cinemaStage');
+  const npLbl=document.getElementById('cinemaNpLbl');
+  const speckLbl=document.getElementById('cinemaSpeckLbl');
+  if(!overlay||!cv||!startBtn)return;
+  const ctx=cv.getContext('2d');
+  if(!ctx)return;
+
+  let active=true,started=false,done=false,released=false,rafId=0;
+  let w=0,h=0,dpr=1,startTime=0,idleBase=performance.now();
+  let lastLabel='100 µm',nanoMarked=false,lastStage='Gold dust',stageSwapTimer=null,npLblState=0;
+
+  function setStage(txt,cls){
+    if(!stageEl||txt===lastStage)return;
+    lastStage=txt;
+    if(stageSwapTimer)clearTimeout(stageSwapTimer);
+    stageEl.classList.add('swap');
+    stageSwapTimer=setTimeout(()=>{
+      stageEl.textContent=txt;
+      stageEl.className='cinema-stage'+(cls?' '+cls:'');
+    },180);
+  }
+
+  // Guard slide navigation while the intro is waiting or playing (no skip shortcut)
+  const blockNavKeys=e=>{
+    if(!active)return;
+    if(['ArrowRight','ArrowLeft','PageDown','PageUp',' '].includes(e.key)){
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
+  window.addEventListener('keydown',blockNavKeys,true);
+
+  const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  const easeInOutCubic=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const easeOutCubic=t=>1-Math.pow(1-t,3);
+  const easeOutQuart=t=>1-Math.pow(1-t,4);
+  const easeInExpo=t=>t===0?0:Math.pow(2,10*t-10);
+  const easeInOutQuad=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+  function size(){
+    const nw=Math.max(1,window.innerWidth);
+    const nh=Math.max(1,window.innerHeight);
+    const nd=Math.min(window.devicePixelRatio||1,2);
+    if(nw===w&&nh===h&&nd===dpr)return;
+    w=nw;h=nh;dpr=nd;
+    cv.width=Math.round(w*dpr);
+    cv.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  window.addEventListener('resize',size);
+  size();
+
+  // Deterministic PRNG so visuals are consistent on every visit
+  let seed=42197;
+  const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+
+  // Helper for cached radial glow sprites (fast on ordinary laptops)
+  function makeGlowSprite(sz,stops){
+    const c=document.createElement('canvas');c.width=c.height=sz;
+    const g=c.getContext('2d');
+    const gr=g.createRadialGradient(sz/2,sz/2,0,sz/2,sz/2,sz/2);
+    for(const[p,col]of stops)gr.addColorStop(p,col);
+    g.fillStyle=gr;g.fillRect(0,0,sz,sz);
+    return c;
+  }
+
+  const spViolet=makeGlowSprite(192,[[0,'rgba(123,47,247,.52)'],[.42,'rgba(123,47,247,.18)'],[1,'rgba(11,5,36,0)']]);
+  const spMagenta=makeGlowSprite(192,[[0,'rgba(255,46,147,.48)'],[.42,'rgba(255,46,147,.16)'],[1,'rgba(11,5,36,0)']]);
+  const spAqua=makeGlowSprite(192,[[0,'rgba(0,245,212,.44)'],[.44,'rgba(0,245,212,.14)'],[1,'rgba(11,5,36,0)']]);
+  const spGoldMist=makeGlowSprite(192,[[0,'rgba(255,196,40,.58)'],[.36,'rgba(217,119,6,.24)'],[1,'rgba(11,5,36,0)']]);
+  const spGoldCore=makeGlowSprite(256,[[0,'rgba(255,250,214,.95)'],[.22,'rgba(255,204,51,.72)'],[.52,'rgba(255,152,0,.28)'],[1,'rgba(255,120,0,0)']]);
+  const spGoldDust=makeGlowSprite(96,[[0,'rgba(255,244,184,.95)'],[.35,'rgba(255,184,0,.55)'],[1,'rgba(255,140,0,0)']]);
+
+  // Atom shading sprites for the 177-atom FCC spherical gold nanoparticle
+  function makeAtomSprite(sz,stops){
+    const c=document.createElement('canvas');c.width=c.height=sz;
+    const g=c.getContext('2d');
+    const r=sz*.46,cx=sz/2,cy=sz/2;
+    const gr=g.createRadialGradient(cx-r*.30,cy-r*.32,r*.04,cx,cy,r);
+    for(const[p,col]of stops)gr.addColorStop(p,col);
+    g.fillStyle=gr;g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fill();
+    return c;
+  }
+  const spAtomDeep=makeAtomSprite(96,[[0,'#f6bd42'],[.38,'#b86d0a'],[.78,'#4f2403'],[1,'#240d02']]);
+  const spAtomMid=makeAtomSprite(96,[[0,'#fff3ba'],[.26,'#ffd038'],[.64,'#c97608'],[1,'#4d2002']]);
+  const spAtomHi=makeAtomSprite(96,[[0,'#ffffff'],[.22,'#fff0a8'],[.52,'#ffb800'],[.86,'#a35604'],[1,'#471d02']]);
+  const spAtomAqua=makeAtomSprite(96,[[0,'rgba(190,255,246,.82)'],[.45,'rgba(0,245,212,.48)'],[1,'rgba(0,245,212,0)']]);
+  const spAtomMag=makeAtomSprite(96,[[0,'rgba(255,205,232,.80)'],[.45,'rgba(255,46,147,.46)'],[1,'rgba(255,46,147,0)']]);
+
+  // Build a realistic rough, rounded 3D gold grain via pixel-shaded fBM heightfield (360x360)
+  function buildGoldSpeck(){
+    const sz=360,c=document.createElement('canvas');c.width=c.height=sz;
+    const g=c.getContext('2d'),cx=sz/2,cy=sz/2;
+    const baseR=sz*0.375; // visible rounded grain spans ~78% of canvas height
+
+    // Smooth deterministic 3D value noise for organic metallic lumps, pits & micro-grain
+    const hash3=(x,y,z)=>{
+      let n=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(z,2147483647);
+      n=(n^(n>>>13))>>>0;
+      n=Math.imul(n,1274126177)>>>0;
+      return((n^(n>>>16))>>>0)/4294967296;
+    };
+    const fade=t=>t*t*(3-2*t);
+    const vnoise=(x,y,z)=>{
+      const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z);
+      const xf=fade(x-xi),yf=fade(y-yi),zf=fade(z-zi);
+      const n000=hash3(xi,yi,zi),n100=hash3(xi+1,yi,zi);
+      const n010=hash3(xi,yi+1,zi),n110=hash3(xi+1,yi+1,zi);
+      const n001=hash3(xi,yi,zi+1),n101=hash3(xi+1,yi,zi+1);
+      const n011=hash3(xi,yi+1,zi+1),n111=hash3(xi+1,yi+1,zi+1);
+      const x00=lerp(n000,n100,xf),x10=lerp(n010,n110,xf);
+      const x01=lerp(n001,n101,xf),x11=lerp(n011,n111,xf);
+      return lerp(lerp(x00,x10,yf),lerp(x01,x11,yf),zf);
+    };
+    const fbm=(x,y,z)=>{
+      let sum=0,amp=.5,freq=1;
+      for(let o=0;o<4;o++){
+        sum+=amp*vnoise(x*freq,y*freq,z*freq);
+        freq*=2.05;amp*=.5;
+      }
+      return sum;
+    };
+
+    // Heightfield lookup returning normalized organic radius & surface bump height
+    const sampleH=(nx,ny,nz)=>{
+      const macro=fbm(nx*2.1+3.2,ny*2.1+1.7,nz*2.1+4.5);
+      const micro=fbm(nx*6.4+9.1,ny*6.4+2.3,nz*6.4+7.8);
+      // Soft rounded pits/dimples for authentic worn gold-dust look
+      const pitRaw=vnoise(nx*5.2+1.4,ny*5.2+6.3,nz*5.2+2.9);
+      const pit=pitRaw<.32?-(.32-pitRaw)*.36:0;
+      return (macro-.5)*.26+(micro-.5)*.11+pit;
+    };
+
+    // Soft ambient shadow halo behind the grain
+    const aura=g.createRadialGradient(cx,cy,baseR*.45,cx,cy,sz*.49);
+    aura.addColorStop(0,'rgba(255,184,0,.22)');
+    aura.addColorStop(.52,'rgba(123,47,247,.10)');
+    aura.addColorStop(1,'rgba(11,5,36,0)');
+    g.fillStyle=aura;g.fillRect(0,0,sz,sz);
+
+    // Offscreen grain pixel buffer
+    const gc=document.createElement('canvas');gc.width=gc.height=sz;
+    const gg=gc.getContext('2d');
+    const img=gg.createImageData(sz,sz);
+    const data=img.data;
+
+    // Light vectors: strong warm key (upper-left), aqua rim (lower-left), magenta rim (upper-right)
+    const lx=-.54,ly=-.56,lz=.63;
+    const hx=-.31,hy=-.33,hz=.89; // half-vector for Blinn-Phong metallic highlight
+    const ax=-.68,ay=.62,az=.39;
+    const mx=.68,my=-.58,mz=.45;
+
+    for(let py=0;py<sz;py++){
+      const dy=(py-cy)/baseR;
+      for(let px=0;px<sz;px++){
+        const dx=(px-cx)/baseR;
+        const r2=dx*dx+dy*dy;
+        if(r2>1.34)continue;
+        const r=Math.sqrt(r2)||.0001;
+        const ndx=dx/r,ndy=dy/r;
+        // Organic rounded lumpy silhouette (not spiky)
+        const silNoise=fbm(ndx*1.85+5.1,ndy*1.85+2.4,1.3);
+        const silFine=vnoise(ndx*5.6+8.2,ndy*5.6+3.7,4.1);
+        const edgeR=.90+(silNoise-.5)*.22+(silFine-.5)*.06;
+        const dist=r-edgeR;
+        if(dist>0.015)continue;
+        const alpha=clamp((0.015-dist)/0.022,0,1);
+
+        // Curved rounded 3D normal on the grain
+        const u=clamp(r/edgeR,0,1);
+        const nzBase=Math.sqrt(Math.max(0.02,1-u*u));
+        const nx0=ndx*u,ny0=ndy*u;
+
+        // Finite-difference micro-normal perturbation from 3D fBM roughness
+        const eps=.024;
+        const hc=sampleH(nx0,ny0,nzBase);
+        const hxVal=sampleH(nx0+eps,ny0,nzBase);
+        const hyVal=sampleH(nx0,ny0+eps,nzBase);
+        const bumpStr=1.65;
+        let nx=nx0-((hxVal-hc)/eps)*bumpStr*.14;
+        let ny=ny0-((hyVal-hc)/eps)*bumpStr*.14;
+        let nz=nzBase;
+        const nLen=Math.hypot(nx,ny,nz)||1;
+        nx/=nLen;ny/=nLen;nz/=nLen;
+
+        // Diffuse + soft wrap shadow + ambient occlusion in dimples/pits
+        const ndl=clamp(nx*lx+ny*ly+nz*lz,0,1);
+        const wrap=clamp((nx*lx+ny*ly+nz*lz+.42)/1.42,0,1);
+        const ao=clamp(.62+hc*1.65,0.28,1.08)*(.76+.24*nzBase);
+
+        // Dual metallic specular lobes (broad golden sheen + crisp bright glint)
+        const ndh=clamp(nx*hx+ny*hy+nz*hz,0,1);
+        const specBroad=Math.pow(ndh,7)*(.38+.62*wrap);
+        const specSharp=Math.pow(ndh,34)*(.55+.45*wrap);
+
+        // Fresnel + subtle environment bounce from aqua & magenta space glow
+        const fres=Math.pow(1-clamp(nz,0,1),2.5);
+        const aquaBounce=clamp(nx*ax+ny*ay+nz*az,0,1)*fres*.68;
+        const magBounce=clamp(nx*mx+ny*my+nz*mz,0,1)*fres*.62;
+
+        // Base physical gold reflectance blended from deep umber shadow -> rich gold -> warm cream specular
+        let red=lerp(36,246,Math.pow(wrap,.92))*ao+ndl*34;
+        let grn=lerp(15,182,Math.pow(wrap,1.12))*ao+ndl*22;
+        let blu=lerp(4,34,Math.pow(wrap,2.35))*ao;
+
+        // Warm metallic sheen & sharp glints
+        red+=specBroad*92+specSharp*145;
+        grn+=specBroad*78+specSharp*138;
+        blu+=specBroad*28+specSharp*112;
+
+        // Subtle cool aqua & magenta rim reflections matching scene lighting
+        red+=magBounce*140;
+        grn+=aquaBounce*135+magBounce*22;
+        blu+=aquaBounce*130+magBounce*95;
+
+        const idx=(py*sz+px)*4;
+        data[idx]=Math.round(clamp(red,0,255));
+        data[idx+1]=Math.round(clamp(grn,0,255));
+        data[idx+2]=Math.round(clamp(blu,0,255));
+        data[idx+3]=Math.round(alpha*255);
+      }
+    }
+    gg.putImageData(img,0,0);
+    g.drawImage(gc,0,0);
+
+    // Subtle soft sunlit bloom spots on high ridges for tactile depth
+    for(let i=0;i<7;i++){
+      const px=cx-baseR*.45+rand()*baseR*.52;
+      const py=cy-baseR*.45+rand()*baseR*.48;
+      const sr=10+rand()*18;
+      g.globalAlpha=.24;
+      g.drawImage(spGoldDust,px-sr,py-sr,sr*2,sr*2);
+    }
+    g.globalAlpha=1;
+    return c;
+  }
+
+  // Procedural micro-surface gold texture revealed while diving deep into the speck
+  function buildSurfaceTex(){
+    const sz=512,c=document.createElement('canvas');c.width=c.height=sz;
+    const g=c.getContext('2d');
+    const bg=g.createRadialGradient(sz/2,sz/2,20,sz/2,sz/2,sz*.56);
+    bg.addColorStop(0,'rgba(255,220,90,.92)');
+    bg.addColorStop(.38,'rgba(202,118,12,.76)');
+    bg.addColorStop(.76,'rgba(92,38,4,.48)');
+    bg.addColorStop(1,'rgba(11,5,36,0)');
+    g.fillStyle=bg;g.fillRect(0,0,sz,sz);
+
+    // Overlapping metallic crystalline grains
+    for(let i=0;i<180;i++){
+      const x=rand()*sz,y=rand()*sz,r=8+rand()*34;
+      const tone=rand();
+      const gr=g.createRadialGradient(x-r*.25,y-r*.25,r*.06,x,y,r);
+      if(tone<.42){
+        gr.addColorStop(0,'rgba(255,245,190,.42)');
+        gr.addColorStop(.55,'rgba(217,128,8,.22)');
+        gr.addColorStop(1,'rgba(52,18,2,0)');
+      }else if(tone<.78){
+        gr.addColorStop(0,'rgba(44,18,3,.42)');
+        gr.addColorStop(.6,'rgba(105,46,5,.18)');
+        gr.addColorStop(1,'rgba(11,5,36,0)');
+      }else{
+        gr.addColorStop(0,'rgba(255,140,200,.18)');
+        gr.addColorStop(.5,'rgba(0,245,212,.12)');
+        gr.addColorStop(1,'rgba(11,5,36,0)');
+      }
+      g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+    }
+    // Delicate scratched metallic ridge highlights
+    g.lineWidth=1.2;
+    for(let i=0;i<42;i++){
+      const x=rand()*sz,y=rand()*sz,len=24+rand()*90,ang=rand()*Math.PI;
+      g.strokeStyle=`rgba(255,240,175,${(.08+rand()*.20).toFixed(2)})`;
+      g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(ang)*len,y+Math.sin(ang)*len);g.stroke();
+    }
+    return c;
+  }
+
+  const speckCanvas=buildGoldSpeck();
+  const surfaceTex=buildSurfaceTex();
+
+  // Fine gold dust flecks drifting slowly around the gold grain at 3 parallax depths
+  const speckFlecks=Array.from({length:26},(_,i)=>{
+    const tier=i%3; // 0 = behind far, 1 = mid around edge, 2 = near soft foreground
+    return{
+      ang:(i/26)*Math.PI*2+(rand()-.5)*.38,
+      dist:tier===0?.62+rand()*.34:tier===1?.56+rand()*.30:.52+rand()*.36,
+      tier,
+      spd:(tier===0?.045:tier===1?.075:.105)*(rand()<.5?1:-1)*(.7+rand()*.6),
+      bobPh:rand()*Math.PI*2,
+      bobAmp:4+rand()*8,
+      twPh:rand()*Math.PI*2,
+      r:tier===0?1.1+rand()*.9:tier===1?1.5+rand()*1.4:3.2+rand()*2.4,
+      a:tier===0?.24+rand()*.16:tier===1?.44+rand()*.24:.28+rand()*.18
+    };
+  });
+
+  function drawSpeckHalo(cx,cy,grainPx,t,alpha){
+    if(alpha<=.005)return;
+    const breath=1+.08*Math.sin(t*1.35);
+    const haloR=grainPx*.92*breath;
+    ctx.save();
+    ctx.globalCompositeOperation='screen';
+    ctx.globalAlpha=alpha*(.25+.09*Math.sin(t*1.35));
+    ctx.drawImage(spGoldCore,cx-haloR,cy-haloR,haloR*2,haloR*2);
+    ctx.restore();
+  }
+
+  function drawSpeckFlecks(cx,cy,grainPx,t,alpha,frontPass,spread){
+    if(alpha<=.005)return;
+    ctx.save();
+    for(let i=0;i<speckFlecks.length;i++){
+      const fl=speckFlecks[i];
+      const isFront=fl.tier===2;
+      if(isFront!==frontPass)continue;
+      const ang=fl.ang+t*fl.spd;
+      const d=grainPx*fl.dist*spread;
+      const px=cx+Math.cos(ang)*d;
+      const py=cy+Math.sin(ang)*d*.86+Math.sin(t*.9+fl.bobPh)*fl.bobAmp;
+      const tw=.62+.38*Math.sin(t*1.6+fl.twPh);
+      ctx.globalAlpha=alpha*fl.a*tw;
+      if(isFront){
+        const sz=fl.r*2.6;
+        ctx.drawImage(spGoldDust,px-sz/2,py-sz/2,sz,sz);
+      }else{
+        ctx.fillStyle=fl.tier===1?'#ffe07a':'#f5b93a';
+        ctx.beginPath();ctx.arc(px,py,fl.r,0,Math.PI*2);ctx.fill();
+      }
+    }
+    ctx.restore();
+    ctx.globalAlpha=1;
+  }
+
+  function drawAquaLens(cx,cy,lensR,rot,alpha,lockP){
+    if(alpha<=.005||lensR<2)return;
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.rotate(rot);
+    // Subtle outer hairline aqua lens circle
+    ctx.strokeStyle=`rgba(0,245,212,${((.42+.44*lockP)*alpha).toFixed(3)})`;
+    ctx.lineWidth=1.15+.65*lockP;
+    ctx.beginPath();ctx.arc(0,0,lensR,0,Math.PI*2);ctx.stroke();
+
+    // Soft aqua glow halo hugging the rim when tightening
+    if(lockP>.05){
+      ctx.strokeStyle=`rgba(0,245,212,${(.22*lockP*alpha).toFixed(3)})`;
+      ctx.lineWidth=5;
+      ctx.beginPath();ctx.arc(0,0,lensR,0,Math.PI*2);ctx.stroke();
+    }
+
+    // Faint inner concentric dashed calibration ring
+    ctx.strokeStyle=`rgba(0,245,212,${((.16+.24*lockP)*alpha).toFixed(3)})`;
+    ctx.lineWidth=.8;
+    ctx.setLineDash([4,7]);
+    ctx.beginPath();ctx.arc(0,0,lensR*.93,0,Math.PI*2);ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 36 small tick marks around the lens (12 major, 24 minor)
+    const tickCount=36;
+    ctx.lineCap='round';
+    for(let i=0;i<tickCount;i++){
+      const major=i%3===0;
+      const ang=(i/tickCount)*Math.PI*2;
+      const ca=Math.cos(ang),sa=Math.sin(ang);
+      const tLen=major?Math.max(5.5,Math.min(11,lensR*.072)):Math.max(3,Math.min(6,lensR*.040));
+      ctx.strokeStyle=`rgba(0,245,212,${((major?.62:.30)*(1+.35*lockP)*alpha).toFixed(3)})`;
+      ctx.lineWidth=major?1.25:.85;
+      ctx.beginPath();
+      ctx.moveTo(ca*(lensR-tLen),sa*(lensR-tLen));
+      ctx.lineTo(ca*(lensR+1.5),sa*(lensR+1.5));
+      ctx.stroke();
+    }
+
+    // Subtle cardinal focus notches inside the lens
+    const notch=Math.max(5,Math.min(10,lensR*.08));
+    ctx.strokeStyle=`rgba(190,255,246,${((.36+.46*lockP)*alpha).toFixed(3)})`;
+    ctx.lineWidth=1.1;
+    for(let k=0;k<4;k++){
+      const ang=k*Math.PI/2;
+      const ca=Math.cos(ang),sa=Math.sin(ang);
+      ctx.beginPath();
+      ctx.moveTo(ca*(lensR*.80),sa*(lensR*.80));
+      ctx.lineTo(ca*(lensR*.80-notch),sa*(lensR*.80-notch));
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.globalAlpha=1;
+  }
+
+  function drawSpeckLabel(cx,cy,lensR,alpha){
+    if(!speckLbl)return;
+    speckLbl.style.opacity=alpha.toFixed(3);
+    if(alpha<=.01)return;
+    const lw=speckLbl.offsetWidth||156,lh=speckLbl.offsetHeight||28;
+    const isNarrow=w<640;
+    let ax=0,ay=0,ex=0,ey=0,lx=0,left=0,lcy=0;
+    if(isNarrow){
+      // Above-left outside lens ring, clear of top-right Full screen button & caption
+      const rad=-126*Math.PI/180;
+      ax=cx+lensR*Math.cos(rad);ay=cy+lensR*Math.sin(rad);
+      left=Math.max(14,Math.min(w-lw-136,cx-lensR*.85));
+      lcy=Math.max(lh/2+56,cy-lensR-26);
+      lx=left+Math.min(lw*.45,42);
+      ex=lx;ey=lcy+lh/2;
+    }else{
+      // Upper-right outside lens ring, comfortably below top-right Full screen button
+      const rad=-26*Math.PI/180;
+      ax=cx+lensR*Math.cos(rad);ay=cy+lensR*Math.sin(rad);
+      lcy=Math.max(82,ay-22);
+      left=Math.min(w-lw-24,ax+34);
+      lx=left;ex=lx-14;ey=lcy;
+    }
+    speckLbl.style.transform=`translate(${Math.round(left)}px,${Math.round(lcy-lh/2)}px)`;
+
+    ctx.save();
+    ctx.globalAlpha=alpha*.82;
+    ctx.strokeStyle='rgba(0,245,212,.68)';
+    ctx.lineWidth=1.05;
+    ctx.beginPath();
+    ctx.moveTo(ax,ay);
+    ctx.lineTo(ex,ey);
+    ctx.lineTo(lx,ey);
+    ctx.stroke();
+    ctx.fillStyle='#00F5D4';
+    ctx.shadowColor='#00F5D4';
+    ctx.shadowBlur=7;
+    ctx.beginPath();ctx.arc(ax,ay,2.8,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  }
+
+  // Deep indigo space stars / ambient motes
+  const stars=Array.from({length:72},()=>({
+    x:rand(),y:rand(),
+    r:.5+rand()*1.6,
+    ph:rand()*Math.PI*2,
+    sp:.6+rand()*1.5,
+    col:rand()<.16?'#00F5D4':rand()<.30?'#f5a9d0':rand()<.48?'#d4c2ff':'#fff6db'
+  }));
+
+  // Blurred rushing depth layers (low count, pre-rendered sprites = silky 60 fps)
+  const depthParticles=Array.from({length:48},(_,i)=>{
+    const ang=(i/48)*Math.PI*2+(rand()-.5)*.28;
+    const tier=i%3; // 0 = far mist, 1 = mid gold/magenta/aqua bokeh, 2 = near fast soft flare
+    const palette=[spGoldMist,spViolet,spMagenta,spAqua,spGoldDust];
+    const sp=tier===0?palette[i%3]:tier===1?palette[i%4]:(i%2?spGoldMist:palette[(i%3)+1]);
+    return{
+      ang,
+      tier,
+      sp,
+      offset:rand(),
+      size:tier===0?78+rand()*95:tier===1?36+rand()*58:86+rand()*115,
+      speed:tier===0?.46+rand()*.18:tier===1?.78+rand()*.28:1.18+rand()*.42,
+      alpha:tier===0?.34:tier===1?.52:.42
+    };
+  });
+
+  // Gentle radial motion lines for depth during the dive
+  const streaks=Array.from({length:34},()=>({
+    ang:rand()*Math.PI*2,
+    off:rand(),
+    speed:.72+rand()*.75,
+    len:.10+rand()*.18,
+    col:rand()<.48?'255,214,102':rand()<.74?'0,245,212':'255,46,147',
+    lw:.9+rand()*1.8
+  }));
+
+  // Authentic 177-atom FCC spherical gold nanoparticle (same crystal structure as Hero)
+  const atoms=[];
+  const Rlat=2.15,a0=1.0,atomLatR=a0*0.36;
+  for(let ix=-3;ix<=3;ix++)for(let iy=-3;iy<=3;iy++)for(let iz=-3;iz<=3;iz++){
+    const pts=[[ix,iy,iz],[ix+.5,iy+.5,iz],[ix+.5,iy,iz+.5],[ix,iy+.5,iz+.5]];
+    for(const[px,py,pz]of pts){
+      const d=Math.hypot(px,py,pz);
+      if(d<=Rlat)atoms.push({x:px,y:py,z:pz,d:d/Rlat});
+    }
+  }
+  const proj=atoms.map(()=>({x:0,y:0,z:0,r:0,depth:0,aqua:0,mag:0}));
+
+  function formatScale(nm){
+    if(nm>=10000)return Math.round(nm/1000)+' µm';
+    if(nm>=1000)return (nm/1000).toFixed(1)+' µm';
+    if(nm>=100)return Math.round(nm/10)*10+' nm';
+    return Math.max(10,Math.round(nm))+' nm';
+  }
+
+  function updateScale(elapsed){
+    // Smooth logarithmic drop from 100 µm (100,000 nm) to 10 nm over 0.35s → 5.55s
+    const p=clamp((elapsed-.35)/5.20,0,1);
+    const e=easeInOutCubic(p);
+    const nm=100000*Math.pow(0.0001,e);
+    const lbl=p>=.995?'10 nm':formatScale(nm);
+    if(lbl!==lastLabel){lastLabel=lbl;scaleVal.textContent=lbl}
+    scaleFill.style.width=(e*100).toFixed(1)+'%';
+    if(p>=.98&&!nanoMarked){
+      nanoMarked=true;
+      scaleBox.classList.add('at-nano');
+    }
+  }
+
+  function drawBackground(t,warpBoost){
+    // Deep midnight indigo space with drifting nebula clouds
+    const bg=ctx.createRadialGradient(w*.5,h*.5,0,w*.5,h*.5,Math.hypot(w,h)*.68);
+    bg.addColorStop(0,'#17093b');
+    bg.addColorStop(.52,'#0d0629');
+    bg.addColorStop(1,'#070319');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+
+    const driftX=Math.sin(t*.26)*26,driftY=Math.cos(t*.22)*18;
+    ctx.globalAlpha=.30+.14*warpBoost;
+    ctx.drawImage(spViolet,w*.18+driftX-280,h*.28+driftY-280,560,560);
+    ctx.globalAlpha=.22+.16*warpBoost;
+    ctx.drawImage(spMagenta,w*.80-driftX-260,h*.26-driftY-260,520,520);
+    ctx.globalAlpha=.16+.12*warpBoost;
+    ctx.drawImage(spAqua,w*.24-driftY-230,h*.78+driftX-230,460,460);
+
+    // Subtle twinkling space motes
+    for(let i=0;i<stars.length;i++){
+      const st=stars[i];
+      const tw=.32+.68*(.5+.5*Math.sin(t*st.sp+st.ph));
+      const sx=(st.x-.5)*w*(1+warpBoost*.6)+w*.5;
+      const sy=(st.y-.5)*h*(1+warpBoost*.6)+h*.5;
+      ctx.globalAlpha=tw*(1-warpBoost*.38)*.72;
+      ctx.fillStyle=st.col;
+      ctx.beginPath();ctx.arc(sx,sy,st.r*(1+warpBoost*.5),0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+
+  function drawRushLayers(elapsed,intensity,reverse){
+    if(intensity<=.01)return;
+    const cx=w*.5,cy=h*.5,maxDist=Math.hypot(w,h)*.64;
+    ctx.save();
+    // Delicate radial motion streaks
+    ctx.lineCap='round';
+    for(let i=0;i<streaks.length;i++){
+      const s=streaks[i];
+      const base=(s.off+elapsed*s.speed*.55)%1;
+      const prog=reverse?1-base:base;
+      const r0=Math.pow(prog,1.7)*maxDist;
+      const r1=Math.min(maxDist*1.08,r0+s.len*maxDist*(.35+prog*.95));
+      const a=Math.sin(prog*Math.PI)*intensity*.38;
+      if(a<.02)continue;
+      ctx.strokeStyle=`rgba(${s.col},${a.toFixed(3)})`;
+      ctx.lineWidth=s.lw*(.7+prog*.9);
+      ctx.beginPath();
+      ctx.moveTo(cx+Math.cos(s.ang)*r0,cy+Math.sin(s.ang)*r0);
+      ctx.lineTo(cx+Math.cos(s.ang)*r1,cy+Math.sin(s.ang)*r1);
+      ctx.stroke();
+    }
+    // Blurred parallax bokeh layers rushing radially past camera
+    for(let i=0;i<depthParticles.length;i++){
+      const p=depthParticles[i];
+      const base=(p.offset+elapsed*p.speed*.42)%1;
+      const prog=reverse?1-base:base;
+      const dist=Math.pow(prog,1.55)*maxDist;
+      const px=cx+Math.cos(p.ang)*dist;
+      const py=cy+Math.sin(p.ang)*dist;
+      const sz=p.size*(.32+prog*1.85);
+      const a=Math.sin(prog*Math.PI)*p.alpha*intensity;
+      if(a<.015)continue;
+      ctx.globalAlpha=a;
+      ctx.drawImage(p.sp,px-sz/2,py-sz/2,sz,sz);
+    }
+    ctx.restore();
+    ctx.globalAlpha=1;
+  }
+
+  function drawNanoparticle(elapsed,appear,approach,glowRamp){
+    if(appear<=.005)return;
+    const cx=w*.5,cy=h*.5;
+    const targetR=Math.max(54,Math.min(w,h)*.22);
+    const radius=targetR*lerp(.075,1.0,approach);
+
+    // Smooth core golden bloom + aqua & magenta rims lighting up on approach
+    const haloScale=lerp(1.45,2.55,glowRamp);
+    const haloR=radius*haloScale;
+
+    ctx.save();
+    ctx.globalCompositeOperation='screen';
+    // Aqua rim bloom (lower-left)
+    ctx.globalAlpha=appear*(.22+.62*glowRamp);
+    ctx.drawImage(spAqua,cx-radius*.46-haloR*.68,cy+radius*.30-haloR*.68,haloR*1.36,haloR*1.36);
+    // Magenta rim bloom (upper-right)
+    ctx.globalAlpha=appear*(.22+.62*glowRamp);
+    ctx.drawImage(spMagenta,cx+radius*.46-haloR*.68,cy-radius*.30-haloR*.68,haloR*1.36,haloR*1.36);
+    // Golden core glow
+    ctx.globalAlpha=appear*(.32+.68*glowRamp);
+    ctx.drawImage(spGoldCore,cx-haloR*.76,cy-haloR*.76,haloR*1.52,haloR*1.52);
+    ctx.restore();
+
+    // Rotate 177-atom FCC sphere smoothly
+    const rotY=elapsed*.52+.4,rotX=.32+Math.sin(elapsed*.42)*.14;
+    const cyR=Math.cos(rotY),syR=Math.sin(rotY);
+    const cxR=Math.cos(rotX),sxR=Math.sin(rotX);
+    const scale=radius/(Rlat+atomLatR*.42);
+    const fov=radius*5.4;
+
+    for(let i=0;i<atoms.length;i++){
+      const at=atoms[i];
+      const x1=at.x*cyR+at.z*syR;
+      const z1=at.z*cyR-at.x*syR;
+      const y2=at.y*cxR-z1*sxR;
+      const z2=at.y*sxR+z1*cxR;
+      const zp=z2*scale;
+      const persp=fov/(fov-zp);
+      const pr=proj[i];
+      pr.x=cx+x1*scale*persp;
+      pr.y=cy+y2*scale*persp;
+      pr.z=z2;
+      pr.r=atomLatR*scale*persp;
+      pr.depth=(z2+Rlat)/(2*Rlat);
+      // Rim orientation: lower-left = aqua, upper-right = magenta
+      const rLen=Math.hypot(x1,y2,z2)||1;
+      const nx=x1/rLen,ny=y2/rLen,nz=z2/rLen;
+      const edge=Math.pow(clamp(1-Math.abs(nz),0,1),1.5)*at.d;
+      pr.aqua=clamp((-nx*.70+ny*.70),0,1)*edge;
+      pr.mag=clamp((nx*.70-ny*.70),0,1)*edge;
+    }
+
+    proj.sort((u,v)=>u.z-v.z);
+
+    ctx.globalAlpha=appear;
+    for(let i=0;i<proj.length;i++){
+      const p=proj[i],d=p.r*2.18;
+      if(d<1.2)continue;
+      const sp=p.depth>.68?spAtomHi:p.depth>.38?spAtomMid:spAtomDeep;
+      ctx.drawImage(sp,p.x-d/2,p.y-d/2,d,d);
+      if(glowRamp>.04){
+        if(p.aqua>.16){
+          ctx.globalAlpha=appear*clamp(p.aqua*(.45+.95*glowRamp),0,.78);
+          ctx.drawImage(spAtomAqua,p.x-d/2,p.y-d/2,d,d);
+        }
+        if(p.mag>.16){
+          ctx.globalAlpha=appear*clamp(p.mag*(.45+.95*glowRamp),0,.78);
+          ctx.drawImage(spAtomMag,p.x-d/2,p.y-d/2,d,d);
+        }
+        ctx.globalAlpha=appear;
+      }
+    }
+
+    // Subtle luminous core sheen radiating softly through the center as it illuminates
+    if(glowRamp>.15){
+      const coreR=radius*(.55+.55*glowRamp);
+      ctx.save();
+      ctx.globalCompositeOperation='screen';
+      ctx.globalAlpha=appear*Math.pow(glowRamp,1.4)*.42;
+      ctx.drawImage(spGoldCore,cx-coreR,cy-coreR,coreR*2,coreR*2);
+      ctx.restore();
+    }
+    ctx.globalAlpha=1;
+  }
+
+  function frame(now){
+    if(done)return;
+    rafId=requestAnimationFrame(frame);
+    size();
+
+    if(!started){
+      const t=(now-idleBase)/1000;
+      drawBackground(t,0);
+      // Floating rough, rounded 3D gold grain (~40% of screen height) rotating gently
+      const grainPx=Math.min(h*.40,w*.68);
+      const drawSz=grainPx/.68; // speck silhouette fills ~68% of offscreen canvas
+      const bobY=Math.sin(t*1.05)*10;
+      const bobX=Math.cos(t*.68)*5;
+      const gcx=w*.5+bobX,gcy=h*.38+bobY;
+      const rot=t*.14+Math.sin(t*.42)*.09;
+      const tiltX=1+Math.sin(t*.72)*.032;
+      const tiltY=1-Math.sin(t*.72)*.024;
+      const lensR=grainPx*.57;
+
+      // Soft breathing golden halo behind the grain
+      drawSpeckHalo(gcx,gcy,grainPx,t,1);
+      // Fine gold dust flecks orbiting behind the grain
+      drawSpeckFlecks(gcx,gcy,grainPx,t,1,false,1);
+
+      ctx.save();
+      ctx.translate(gcx,gcy);
+      ctx.rotate(rot);
+      ctx.scale(tiltX,tiltY);
+      ctx.drawImage(speckCanvas,-drawSz/2,-drawSz/2,drawSz,drawSz);
+      // Subtle moving metallic sheen across the curved sunlit shoulder as the grain rotates
+      ctx.globalCompositeOperation='screen';
+      ctx.globalAlpha=.20+.12*Math.sin(t*1.3);
+      const glintX=Math.cos(t*.65)*grainPx*.18-grainPx*.12;
+      const glintY=Math.sin(t*.55)*grainPx*.12-grainPx*.16;
+      const glintR=grainPx*.28;
+      ctx.drawImage(spGoldDust,glintX-glintR,glintY-glintR,glintR*2,glintR*2);
+      ctx.restore();
+
+      // Soft foreground gold dust flecks drifting across the front
+      drawSpeckFlecks(gcx,gcy,grainPx,t,1,true,1);
+      // Slowly rotating thin aqua circular lens with tick marks
+      drawAquaLens(gcx,gcy,lensR,t*.055,1,0);
+      // Small label with connector line: "Gold dust, about 100 µm"
+      drawSpeckLabel(gcx,gcy,lensR,1);
+      return;
+    }
+
+    const elapsed=(now-startTime)/1000;
+    updateScale(elapsed);
+
+    // Update short stage label beside scale counter during the zoom
+    if(elapsed<1.05)setStage('Gold dust','');
+    else if(elapsed<3.15)setStage('Surface','is-surface');
+    else setStage('Nanoscale','is-nano');
+
+    // Phase envelopes (smooth gentle ramps — no rapid flashing)
+    // 0.0 → 0.85 s: aqua lens tightens onto one sunlit spot on the grain surface
+    // 0.85 → 3.15 s: camera zooms straight through that tightened lens into the surface
+    const grainPx=Math.min(h*.40,w*.68);
+    const baseSz=grainPx/.68;
+    const lockP=easeInOutCubic(clamp(elapsed/.85,0,1));
+    const diveP=clamp((elapsed-.82)/2.30,0,1);
+    const speckAlpha=elapsed<1.95?1:clamp(1-(elapsed-1.95)/.95,0,1);
+    const texAlpha=elapsed<.85?0:elapsed<1.85?easeInOutQuad((elapsed-.85)/1.0):clamp(1-(elapsed-1.85)/1.05,0,1);
+    const rushIn=clamp((elapsed-.85)/.80,0,1);
+    const rushOut=clamp(1-(elapsed-3.55)/1.25,0,1);
+    const rushIntensity=easeInOutCubic(rushIn)*easeInOutCubic(rushOut);
+
+    // Phase 4+5 spherical gold nanoparticle appears & slowly approaches: 3.15 → 5.65 s
+    const npAppear=clamp((elapsed-3.15)/.85,0,1);
+    const npApproach=easeOutQuart(clamp((elapsed-3.15)/2.45,0,1));
+    // Core & aqua/magenta rim light swell gently as camera slows near the particle
+    const npGlow=easeInOutCubic(clamp((elapsed-4.05)/1.25,0,1));
+
+    // Show "Gold nanoparticle, about 10 nm" for a full 1.5s while the nanoparticle glows
+    if(npLbl){
+      if(elapsed>=4.65&&elapsed<6.20&&npLblState!==1){
+        npLblState=1;npLbl.classList.add('show');
+      }else if(elapsed>=6.20&&npLblState!==2){
+        npLblState=2;npLbl.classList.remove('show');
+      }
+    }
+
+    drawBackground(elapsed+2.0,rushIntensity*.85);
+
+    // Target spot on the sunlit shoulder of the grain surface
+    const spotOffX=-grainPx*.13,spotOffY=-grainPx*.11;
+    const gcy=lerp(h*.38,h*.50-spotOffY,lockP);
+    const gcx=lerp(w*.50,w*.50-spotOffX,lockP);
+    const spotX=gcx+spotOffX,spotY=gcy+spotOffY;
+    const surroundAlpha=clamp(1-(elapsed-.75)/.95,0,1);
+    const fleckSpread=1+easeInExpo(diveP)*1.6;
+    const speckLblAlpha=clamp(1-elapsed/.36,0,1);
+
+    // Fade out speck label immediately once "Begin journey" is clicked
+    if(speckLbl){
+      speckLbl.style.opacity=speckLblAlpha.toFixed(3);
+    }
+
+    // Soft breathing halo & far gold dust flecks behind grain
+    drawSpeckHalo(gcx,gcy,grainPx,elapsed+2.0,surroundAlpha);
+    drawSpeckFlecks(gcx,gcy,grainPx,elapsed+2.0,surroundAlpha,false,fleckSpread);
+
+    // Draw rough rounded 3D gold grain, zooming straight through the tightened lens spot
+    if(speckAlpha>.005){
+      const zoomScale=1+easeInExpo(diveP)*19;
+      const sz=baseSz*zoomScale;
+      const pivotX=lerp(gcx,spotX,lockP);
+      const pivotY=lerp(gcy,spotY,lockP);
+      const drawX=pivotX+(gcx-pivotX)*zoomScale;
+      const drawY=pivotY+(gcy-pivotY)*zoomScale;
+      ctx.save();
+      ctx.translate(drawX,drawY);
+      ctx.rotate(.14*elapsed*(1-diveP)+Math.sin(elapsed*.6)*.05*(1-lockP));
+      ctx.globalAlpha=speckAlpha;
+      ctx.drawImage(speckCanvas,-sz/2,-sz/2,sz,sz);
+      ctx.restore();
+    }
+
+    // Soft foreground gold dust flecks scattering outward as we dive in
+    drawSpeckFlecks(gcx,gcy,grainPx,elapsed+2.0,surroundAlpha,true,fleckSpread);
+
+    // Aqua circular lens: tightens onto the surface spot (0→0.85s), then camera zooms straight through it
+    const lensAlpha=elapsed<1.05?1:clamp(1-(elapsed-1.05)/.72,0,1);
+    if(lensAlpha>.005){
+      const lx=lerp(gcx,spotX,lockP);
+      const ly=lerp(gcy,spotY,lockP);
+      const tightenedR=lerp(grainPx*.57,grainPx*.115,lockP);
+      const throughScale=elapsed<.82?1:1+easeInExpo(clamp((elapsed-.82)/1.05,0,1))*9.5;
+      drawAquaLens(lx,ly,tightenedR*throughScale,elapsed*(.055+.42*lockP),lensAlpha,lockP);
+    }
+
+    // Cross-fade into zoomed micro-surface metallic gold texture
+    if(texAlpha>.005){
+      const texScale=lerp(.9,2.8,easeInOutCubic(clamp((elapsed-.85)/2.05,0,1)));
+      const tw=Math.max(w,h)*texScale;
+      ctx.save();
+      ctx.globalAlpha=texAlpha*.88;
+      ctx.translate(w*.5,h*.5);
+      ctx.rotate(elapsed*.09);
+      ctx.drawImage(surfaceTex,-tw/2,-tw/2,tw,tw);
+      ctx.restore();
+    }
+
+    // Rushing blurred layers for depth during dive
+    drawRushLayers(elapsed,rushIntensity);
+
+    // Distant tightly-packed spherical gold nanoparticle approaching & lighting up
+    drawNanoparticle(elapsed,npAppear,npApproach,npGlow);
+
+    // Phase 6: Soft expanding golden-aqua-magenta glow fills screen after the 1.5s hold, then reveals Slide 1
+    if(elapsed>=6.15){
+      const gp=clamp((elapsed-6.15)/.65,0,1);
+      const ge=easeInOutCubic(gp);
+      const gOpacity=ge*.96;
+      const gScale=lerp(.20,1.28,ge);
+      glowEl.style.opacity=gOpacity.toFixed(3);
+      glowEl.style.transform=`translate(-50%,-50%) scale(${gScale.toFixed(3)})`;
+      if(elapsed>=6.80&&!released){
+        released=true;
+        window.__cinemaDone=true;
+        if(typeof window.__releaseHeroIntro==='function')window.__releaseHeroIntro();
+        overlay.classList.add('cinema-fade');
+      }
+    }
+
+    if(elapsed>=7.72){
+      done=true;
+      active=false;
+      if(stageSwapTimer)clearTimeout(stageSwapTimer);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown',blockNavKeys,true);
+      window.removeEventListener('resize',size);
+      overlay.classList.add('cinema-done');
+    }
+  }
+
+  startBtn.addEventListener('click',e=>{
+    e.preventDefault();
+    if(started||done)return;
+    started=true;
+    startTime=performance.now();
+    overlay.classList.add('cinema-playing');
+    startBtn.blur();
+  });
+
+  // Zoom-out outro between Slide 20 and existing Thank You slide (4s, 10 nm -> 100 µm)
+  let outroRunning=false,outroRaf=0,outroStart=0,outroRevealed=false,outroCb=null;
+
+  function renderOutro(now){
+    if(!outroRunning)return;
+    outroRaf=requestAnimationFrame(renderOutro);
+    size();
+    const t=(now-outroStart)/1000;
+
+    // Logarithmic scale rise: 10 nm -> 100 µm over 0.15s -> 3.45s
+    const sp=clamp((t-.15)/3.30,0,1);
+    const se=easeInOutCubic(sp);
+    const nm=10*Math.pow(10000,se);
+    const lbl=sp>=.995?'100 µm':formatScale(nm);
+    if(lbl!==lastLabel){lastLabel=lbl;scaleVal.textContent=lbl}
+    scaleFill.style.width=((1-se)*100).toFixed(1)+'%';
+    if(sp<.38){
+      if(!nanoMarked){nanoMarked=true;scaleBox.classList.add('at-nano')}
+      setStage('Nanoscale','is-nano');
+    }else if(sp<.74){
+      if(nanoMarked){nanoMarked=false;scaleBox.classList.remove('at-nano')}
+      setStage('Surface','is-surface');
+    }else{
+      if(nanoMarked){nanoMarked=false;scaleBox.classList.remove('at-nano')}
+      setStage('Gold dust','');
+    }
+
+    // Reverse zoom envelopes (smooth, no flashing)
+    const rushIn=clamp((t-.25)/.55,0,1);
+    const rushOut=clamp(1-(t-1.95)/.95,0,1);
+    const rushIntensity=easeInOutCubic(rushIn)*easeInOutCubic(rushOut);
+    const npAppear=t<1.05?1:clamp(1-(t-1.05)/.72,0,1);
+    const npApproach=1-easeInOutCubic(clamp(t/1.75,0,1));
+    const npGlow=1-easeInOutCubic(clamp((t-.15)/1.45,0,1));
+    const texAlpha=t<.85?0:t<1.65?easeInOutQuad((t-.85)/.80):clamp(1-(t-1.65)/.75,0,1);
+    const speckAppear=clamp((t-1.55)/.65,0,1);
+    const pullback=clamp((t-1.55)/1.95,0,1); // 0 = deep macro, 1 = calm floating grain
+    const surroundAlpha=clamp((t-2.25)/.85,0,1);
+
+    drawBackground(t+4.0,rushIntensity*.85);
+
+    // Pull back onto the realistic rough rounded 3D gold grain inside its aqua lens
+    const grainPx=Math.min(h*.40,w*.68);
+    const baseSz=grainPx/.68;
+    const gcx=w*.5,gcy=h*.5;
+    const fleckSpread=lerp(2.2,1.0,easeOutCubic(clamp((t-1.95)/1.40,0,1)));
+
+    drawSpeckHalo(gcx,gcy,grainPx,t+2.0,surroundAlpha);
+    drawSpeckFlecks(gcx,gcy,grainPx,t+2.0,surroundAlpha,false,fleckSpread);
+
+    if(speckAppear>.005){
+      const zoomScale=1+(1-easeOutCubic(pullback))*14;
+      const sz=baseSz*zoomScale;
+      ctx.save();
+      ctx.translate(gcx,gcy);
+      ctx.rotate((1-pullback)*-.16+Math.sin(t*.7)*.04);
+      ctx.globalAlpha=speckAppear;
+      ctx.drawImage(speckCanvas,-sz/2,-sz/2,sz,sz);
+      ctx.restore();
+    }
+
+    drawSpeckFlecks(gcx,gcy,grainPx,t+2.0,surroundAlpha,true,fleckSpread);
+
+    // Aqua circular lens widens softly from surface lock back around the floating gold grain
+    const lensAlpha=clamp((t-2.10)/.75,0,1);
+    if(lensAlpha>.005){
+      const lensScale=lerp(2.6,1.0,easeOutQuart(clamp((t-2.10)/1.25,0,1)));
+      const lensR=grainPx*.57*lensScale;
+      drawAquaLens(gcx,gcy,lensR,t*.08,lensAlpha,.15*(1-surroundAlpha));
+    }
+
+    // Brief textured micro-surface cross-fade while pulling out through the surface
+    if(texAlpha>.005){
+      const texScale=lerp(2.6,.95,easeInOutCubic(clamp((t-.85)/1.55,0,1)));
+      const tw=Math.max(w,h)*texScale;
+      ctx.save();
+      ctx.globalAlpha=texAlpha*.82;
+      ctx.translate(w*.5,h*.5);
+      ctx.rotate(-t*.08);
+      ctx.drawImage(surfaceTex,-tw/2,-tw/2,tw,tw);
+      ctx.restore();
+    }
+
+    // Inward-rushing blurred depth layers
+    drawRushLayers(t,rushIntensity,true);
+
+    // Start from the glowing gold nanoparticle and shrink away into the distance
+    drawNanoparticle(t,npAppear,Math.max(.06,npApproach),npGlow);
+
+    // Reveal existing Thank You slide underneath and fade out automatically around 4s
+    if(t>=3.55&&!outroRevealed){
+      outroRevealed=true;
+      if(typeof outroCb==='function')outroCb();
+      overlay.classList.add('cinema-fade');
+    }
+
+    if(t>=4.32){
+      outroRunning=false;
+      active=false;
+      cancelAnimationFrame(outroRaf);
+      if(stageSwapTimer)clearTimeout(stageSwapTimer);
+      window.removeEventListener('keydown',blockNavKeys,true);
+      window.removeEventListener('resize',size);
+      overlay.classList.add('cinema-done');
+      overlay.classList.remove('cinema-outro','cinema-fade');
+    }
+  }
+
+  window.__playCinemaOutro=function(onReveal){
+    if(outroRunning||active)return;
+    outroRunning=true;
+    outroRevealed=false;
+    outroCb=onReveal;
+    active=true;
+    outroStart=performance.now();
+    lastLabel='10 nm';
+    nanoMarked=true;
+    lastStage='Nanoscale';
+    if(stageEl){stageEl.textContent='Nanoscale';stageEl.className='cinema-stage is-nano'}
+    if(scaleVal)scaleVal.textContent='10 nm';
+    if(scaleFill)scaleFill.style.width='100%';
+    if(scaleBox)scaleBox.classList.add('at-nano');
+    if(glowEl)glowEl.style.opacity='0';
+    overlay.classList.remove('cinema-done','cinema-fade');
+    overlay.classList.add('cinema-outro');
+    // Force initial opacity:0 so fade-in transitions smoothly over Slide 20
+    overlay.style.opacity='0';
+    window.addEventListener('resize',size);
+    window.addEventListener('keydown',blockNavKeys,true);
+    size();
+    void overlay.offsetWidth;
+    overlay.style.opacity='';
+    outroRaf=requestAnimationFrame(renderOutro);
+  };
+
+  rafId=requestAnimationFrame(frame);
+})();
+
+(()=>{
+  const origGo4=go;
+  let bypassOutro=false;
+  go=function(k){
+    const target=Math.max(0,Math.min(s.length-1,k));
+    if(!bypassOutro&&c===s.length-2&&target===s.length-1&&typeof window.__playCinemaOutro==='function'){
+      window.__playCinemaOutro(()=>{
+        bypassOutro=true;
+        origGo4(s.length-1);
+        bypassOutro=false;
+      });
+      return;
+    }
+    origGo4(target);
+  };
+  p.onclick=()=>go(c-1);x.onclick=()=>go(c+1);
+  if(bs)bs.onclick=()=>go(0);
+})();
+</script></body></html>

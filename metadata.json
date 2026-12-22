@@ -1,0 +1,6 @@
+{
+  "name": "Nanoparticles",
+  "description": "Interactive nanoscience presentation covering nanomaterials, structure, properties, applications, and future impact.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
